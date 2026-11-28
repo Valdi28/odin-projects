@@ -15,7 +15,7 @@
     padding: 50px; 
 }
 
-#content > * {
+.homepage > * {
     color: #fff;
     backdrop-filter: blur(35px);
     padding: 5px;
