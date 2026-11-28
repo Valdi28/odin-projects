@@ -1,1 +1,1 @@
-alert("Aaa")
+import './styles.css'
