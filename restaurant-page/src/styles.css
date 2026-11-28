@@ -1,0 +1,24 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+.restaurant-img {
+    width: 40%;
+
+}
+
+#content {
+    background-color: #5cd1ff;
+    background-image: url("./assets/restaurant.jpg");
+    background-position: center center;
+    padding: 50px; 
+}
+
+#content > * {
+    color: #fff;
+    backdrop-filter: blur(35px);
+    padding: 5px;
+    margin: 10px;
+    border: 2px rgb(92, 255, 114) solid;
+}
