@@ -21,7 +21,6 @@ function renderContactPage() {
     contactPage.classList.add("contact-page");
 
     Object.values(contactInfo).map((person, index) => {
-        console.log(person);
         
         const personContainer = document.createElement("div");
         personContainer.classList.add("person");

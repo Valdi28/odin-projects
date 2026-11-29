@@ -14,8 +14,6 @@ importAll(import.meta.webpackContext('./assets', {
     mode: "sync",
 }));
 
-console.log(importedImages);
-
 
 const menu = {
     "Beverages": {
@@ -113,7 +111,6 @@ function renderMenuPage() {
             const itemImage = document.createElement("img");
             itemImage.src = importedImages[item.image]
             itemImage.classList.add('item-img')
-            console.log(importedImages);
             
 
             menuItem.append(itemName, itemPrice, itemDescription, itemImage);
