@@ -22,3 +22,26 @@
     margin: 10px;
     border: 2px rgb(92, 255, 114) solid;
 }
+
+.item-img {
+    width: 200px;
+}
+
+.menu-page {
+    gap: 20px;
+    display: flex;
+    color: #fff;
+    flex-direction: column;
+}
+
+.group-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+.menu-item {
+    background-color: #000;
+    border: #fff 5px dotted;
+    padding: 20px;
+}
