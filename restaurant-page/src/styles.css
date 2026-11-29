@@ -17,6 +17,7 @@ header {
     background-color: #5cd1ff;
     background-image: url("./assets/restaurant.jpg");
     background-position: center center;
+    background-size: 100vw;
     padding: 50px;
     min-height: 100vh;
 }
