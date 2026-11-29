@@ -8,11 +8,17 @@
 
 }
 
+header {
+    background-color: red;
+    padding: 10px;
+}
+
 #content {
     background-color: #5cd1ff;
     background-image: url("./assets/restaurant.jpg");
     background-position: center center;
-    padding: 50px; 
+    padding: 50px;
+    min-height: 100vh;
 }
 
 .homepage > * {
@@ -44,4 +50,16 @@
     background-color: #000;
     border: #fff 5px dotted;
     padding: 20px;
+}
+
+.contact-page {
+    color: #fff;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+.person {
+    background-color:  #1eff83;
+    padding: 10px;
 }
