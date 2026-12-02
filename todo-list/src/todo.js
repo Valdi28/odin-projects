@@ -6,63 +6,53 @@ function Todo() {
     let completed;
     const id = crypto.randomUUID();
 
-    function getId() {
+    const todo = {};
+
+    todo.getId = function () {
         return id;
     };
 
-    function getTitle() {
+    todo.getTitle = function () {
         return title;
     };
 
-    function setTitle(newTitle) {
+    todo.setTitle = function (newTitle) {
         title = newTitle;
     };
 
-    function getDescription() {
+    todo.getDescription = function () {
         return description;
     };
 
-    function setDescription(newDescription) {
+    todo.setDescription = function (newDescription) {
         description = newDescription;
     };
 
-    function getDueDate() {
+    todo.getDueDate = function () {
         return dueDate;
     };
     
-    function setDueDate(newDueDate) {
+    todo.setDueDate = function (newDueDate) {
         dueDate = newDueDate;
     };
 
-    function getPriority() {
+    todo.getPriority = function () {
         return priority;
     };
 
-    function setPriority(newPriority) {
+    todo.setPriority = function (newPriority) {
         priority = newPriority;
     };
 
-    function getCompletionStatus() {
+    todo.getCompletionStatus = function () {
         return completed;
     };
 
-    function setCompletionStatus(newCompletionStatus) {
+    todo.setCompletionStatus = function (newCompletionStatus) {
         completed = newCompletionStatus;
     };
 
-    return {
-        getId,
-        getTitle,
-        setTitle,
-        getDescription,
-        setDescription,
-        getDueDate,
-        setDueDate,
-        getPriority,
-        setPriority,
-        getCompletionStatus,
-        setCompletionStatus
-    };
+    return todo;
 };
 
 export default Todo;
