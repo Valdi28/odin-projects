@@ -4,6 +4,7 @@ function Todo() {
     let dueDate;
     let priority;
     let completed;
+    let project = undefined;
     const id = crypto.randomUUID();
 
     const todo = {};
@@ -50,6 +51,14 @@ function Todo() {
 
     todo.setCompletionStatus = function (newCompletionStatus) {
         completed = newCompletionStatus;
+    };
+
+    todo.getProject = function () {
+        return project;
+    };
+
+    todo.setProject = function (newProject) {
+        project = newProject;
     };
 
     return todo;
