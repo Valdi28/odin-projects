@@ -10,6 +10,8 @@ function MainController() {
 
         project.setName(name);
 
+        projects.push(project);
+
         return project;
     };
 
@@ -23,6 +25,8 @@ function MainController() {
         todo.setCompletionStatus(completed);
         todo.setProject(project);
 
+        todos.push(todo);
+
         return todo;
     };
 
@@ -32,5 +36,18 @@ function MainController() {
         }
 
         return todos.filter(todo => todo.getProject() === project);
+    };
+
+    function getProjects() {
+        return projects;
+    };
+
+    return {
+        createProject,
+        createTodo,
+        getTodos,
+        getProjects
     }
 };
+
+export default MainController;
