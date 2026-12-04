@@ -23,7 +23,7 @@ body {
     width: 75vw;
 }
 
-.createTodoModal {
+.todoModal {
     position: absolute;
     width: 80vw;
     background-color: green;

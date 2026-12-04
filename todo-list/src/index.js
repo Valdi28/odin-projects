@@ -25,9 +25,12 @@ function MainController() {
         todo.setCompletionStatus(completed);
         todo.setProject(project);
 
-        todos.push(todo);
 
+
+        todos.push(todo);
         return todo;
+
+
     };
 
     function getTodos(project) {
@@ -43,13 +46,35 @@ function MainController() {
     }
 
     function getTodoById(id) {
+
         const todo = todos.filter(todo => todo.getId() == id);
+
 
         if (todo) {
             return todo[0]
         }
 
         return undefined
+    }
+
+    function editTodo(id, title, description, dueDate, priority, completed, project) {
+
+        const todo = todos.filter(todo => todo.getId() == id)[0];
+        const todoIndex = todos.indexOf(todo);
+        
+
+
+        todo.setTitle(title);
+        todo.setDescription(description);
+        todo.setDueDate(dueDate);
+        todo.setPriority(priority);
+        todo.setCompletionStatus(completed);
+        todo.setProject(project);
+
+        
+        
+        todos[todoIndex] = todo;
+
     }
 
     function getProjects() {
@@ -62,7 +87,8 @@ function MainController() {
         getTodos,
         getProjects,
         getTodoById,
-        setTodos
+        setTodos,
+        editTodo
     }
 };
 
