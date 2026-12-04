@@ -4,7 +4,7 @@ function DOMManager() {
     const controller = MainController()
 
     function toggleTodoCreationModal() {
-        const todoCreationModal = document.querySelector(".createTodoModal");
+        const todoCreationModal = document.querySelector(".todoModal");
 
         todoCreationModal.classList.toggle('hidden');
     }
@@ -22,7 +22,9 @@ function DOMManager() {
         const priorityInput = document.querySelector("#priority-select");
         const priority = priorityInput.value;
 
-        const form = document.querySelector(".createTodoModal form")
+        const form = document.querySelector(".todoModal form")
+
+
 
         if (form.checkValidity()) {
             controller.createTodo(title, description, dueDate, priority)
@@ -94,7 +96,6 @@ function DOMManager() {
 
 
         if (todo) {
-            console.log(todo);
             
             let todos = controller.getTodos()
             
@@ -108,11 +109,118 @@ function DOMManager() {
         manager.renderTodos()
     }
 
+    function createTodoModal(type, todoId) {
+        if(document.querySelector(".todoModal")) return
+
+        const body = document.querySelector("body");
+
+        const todoModal = document.createElement("div");
+        todoModal.classList.add("todoModal");
+
+        const header = document.createElement("h2");
+
+        const closeBtn = document.createElement("button");
+        closeBtn.classList.add("closeModal");
+        closeBtn.textContent = "Close";
+
+        const form = document.createElement("form");
+
+        const titleLabel = document.createElement("label");
+        titleLabel.htmlFor = "title";
+        titleLabel.textContent = "Title:";
+        const title = document.createElement("input");
+        title.id = "title";
+        title.required = true;
+        title.type = "text";
+
+        const descriptionLabel = document.createElement("label");
+        descriptionLabel.htmlFor = "description";
+        descriptionLabel.textContent = "Description:";
+        const description = document.createElement("input");
+        description.id = "description";
+        description.required = true;
+        description.type = "text";
+
+        const dueDateLabel = document.createElement("label");
+        dueDateLabel.htmlFor = "duedate";
+        dueDateLabel.textContent = "Due Date:";
+        const dueDate = document.createElement("input");
+        dueDate.id = "duedate";
+        dueDate.required = true;
+        dueDate.type = "date";
+
+        const priorityLabel = document.createElement("label");
+        priorityLabel.htmlFor = "priority-select";
+        priorityLabel.textContent = "Priority:"
+        const priority = document.createElement("select");
+        priority.id = "priority-select";
+        priority.name = "priority";
+        priority.required = true;
+
+        const lowPriority = document.createElement("option");
+        lowPriority.value = "low";
+        lowPriority.textContent = "Low";
+
+        const mediumPriority = document.createElement("option");
+        mediumPriority.value = "medium";
+        mediumPriority.textContent = "Medium";
+
+        const highPriority = document.createElement("option");
+        highPriority.value = "high";
+        highPriority.textContent = "High";
+
+        priority.append(lowPriority, mediumPriority, highPriority);
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "submit";
+        submitBtn.classList.add("submitModalBtn");
+        submitBtn.textContent = "Add";
+
+        form.append(titleLabel, title, descriptionLabel, description, dueDateLabel, dueDate, priorityLabel, priority, submitBtn);
+
+        todoModal.append(header, closeBtn, form);
+
+        if (type == "create") {
+            header.textContent = "New Todo"
+
+            submitBtn.onclick = () => manager.createTodo();
+        } else if (type == "edit") {
+            
+            const todo = controller.getTodoById(todoId);
+            
+            header.textContent = "Edit Todo"
+            submitBtn.textContent = "Edit";
+
+            const todoTitle = todo.getTitle();
+            const todoDescription = todo.getDescription();
+            const todoDueDate = todo.getDueDate();
+            const todoPriority = todo.getPriority();
+            const todoCompleted = todo.getCompletionStatus();
+            const todoProject = todo.getProject();
+
+            title.value = todoTitle
+            description.value = todoDescription;
+            dueDate.value = todoDueDate;
+            priority.value = todoPriority;
+
+            
+
+            submitBtn.onclick = () => {
+                controller.editTodo(todoId, title.value, description.value, dueDate.value, priority.value, todoCompleted, todoProject);
+                manager.renderTodos();
+                
+            };
+        }
+
+        body.append(todoModal);
+    }
+
     return {
         toggleTodoCreationModal,
         createTodo,
         renderTodos,
-        deleteTodo
+        deleteTodo,
+        createTodoModal
     }
 };
 
@@ -121,12 +229,21 @@ const manager = DOMManager();
 document.addEventListener('click', (e) => {
     const classList = e.target.classList
 
-    if (classList.contains("createTodoBtn") || classList.contains("closeModal")) {
-        manager.toggleTodoCreationModal()
+
+    if (classList.contains("closeModal")) {
+        const modal = document.querySelector(".todoModal");
+        modal.remove()
     }
 
-    if (classList.contains("submitModalBtn")) {
-        manager.createTodo();
+    if (classList.contains("editBtn")) {
+        const editTodo = e.target.parentElement.parentElement;
+
+        const nodeId = editTodo.dataset.nodeId;
+        manager.createTodoModal("edit", nodeId);
+    }
+
+    if (classList.contains("createTodoBtn")) {
+        manager.createTodoModal("create");
     }
 
     if (classList.contains("deleteBtn")) {
@@ -135,12 +252,11 @@ document.addEventListener('click', (e) => {
         
         
         const deleteItemId = deleteItem.dataset.nodeId 
-        console.log(deleteItemId);
 
         manager.deleteTodo(deleteItemId)
     }
 
-    console.log(manager.renderTodos());
+    manager.renderTodos()
 
 })
 
