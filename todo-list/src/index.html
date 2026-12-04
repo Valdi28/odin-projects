@@ -1,11 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo List</title>
+    <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
-    <script src="./index.js"></script>
+    <div class="sidebar">
+
+        <div class="projects-div">
+            <div class="title">Projects</div>
+            <button class="createProjectBtn">Create Project</button>
+            <div class="projectCreation">
+                <label for="project-name">Name:</label>
+                <input type="project-name">
+                <button class="AddProjectBtn">Add</button>
+            </div>
+            <div class="content">
+                <button class="showAllProjects">Show All</button>
+                <div class="dinamicLoadingProjects">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main">
+        <h1 class="header">TODO List</h1>
+        <button class="createTodoBtn">Create Todo</button>
+        <div class="content">
+            
+        </div>
+    </div>
+    <div  class="createTodoModal hidden">
+        <h2>New Todo</h2>
+        <button class="closeModal">Close</button>
+        <form>
+            <label for="title">Title:</label>
+            <input required type="text" id="title">
+
+            <label for="description">Description:</label>
+            <input required type="text" id="description">
+
+            <label for="duedate">Due Date:</label>
+            <input required type="date" id="duedate">
+
+            <label for="priority-select">Priority:</label>
+            <select required name="priority" id="priority-select">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+            
+            <button type="submit" class="submitModalBtn">Add</button>
+        </form>
+    </div>
+    <script src="./DOMManager.js"></script>
 </body>
+
 </html>
