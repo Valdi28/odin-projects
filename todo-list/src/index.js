@@ -3,7 +3,7 @@ import Project from './project.js';
 
 function MainController() {
     const projects = [];
-    const todos = [];
+    let todos = [];
 
     function createProject(name) {
         const project = Project();
@@ -38,6 +38,20 @@ function MainController() {
         return todos.filter(todo => todo.getProject() === project);
     };
 
+    function setTodos(newTodos) {
+        todos = newTodos;
+    }
+
+    function getTodoById(id) {
+        const todo = todos.filter(todo => todo.getId() == id);
+
+        if (todo) {
+            return todo[0]
+        }
+
+        return undefined
+    }
+
     function getProjects() {
         return projects;
     };
@@ -46,7 +60,9 @@ function MainController() {
         createProject,
         createTodo,
         getTodos,
-        getProjects
+        getProjects,
+        getTodoById,
+        setTodos
     }
 };
 

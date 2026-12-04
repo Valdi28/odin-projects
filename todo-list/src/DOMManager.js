@@ -73,9 +73,11 @@ function DOMManager() {
             buttonsDiv.classList.add("buttonsDiv");
             const editBtn = document.createElement("button");
             editBtn.textContent = "Edit";
+            editBtn.classList.add("editBtn");
 
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "Delete";
+            deleteBtn.classList.add("deleteBtn");
 
             buttonsDiv.append(editBtn, deleteBtn)
 
@@ -87,10 +89,30 @@ function DOMManager() {
         return false;
     }
 
+    function deleteTodo(id) {
+        const todo = controller.getTodoById(id);
+
+
+        if (todo) {
+            console.log(todo);
+            
+            let todos = controller.getTodos()
+            
+            const todoIndex = todos.indexOf(todo);
+
+            todos.splice(todoIndex, 1)
+
+            controller.setTodos(todos);
+        }
+
+        manager.renderTodos()
+    }
+
     return {
         toggleTodoCreationModal,
         createTodo,
-        renderTodos
+        renderTodos,
+        deleteTodo
     }
 };
 
@@ -105,6 +127,17 @@ document.addEventListener('click', (e) => {
 
     if (classList.contains("submitModalBtn")) {
         manager.createTodo();
+    }
+
+    if (classList.contains("deleteBtn")) {
+        const deleteItem = e.target.parentElement.parentElement;
+
+        
+        
+        const deleteItemId = deleteItem.dataset.nodeId 
+        console.log(deleteItemId);
+
+        manager.deleteTodo(deleteItemId)
     }
 
     console.log(manager.renderTodos());
