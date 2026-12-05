@@ -10,6 +10,9 @@ function MainController() {
 
         project.setName(name);
 
+        console.log(name);
+        
+
         projects.push(project);
 
         return project;

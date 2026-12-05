@@ -242,9 +242,39 @@ function DOMManager() {
     }
 
     function addProject() {
-        const form = document.querySelector("projectCreation");
+        const form = document.querySelector(".projectCreation");
+        
+        if (form.checkValidity()) {
+            const projectNameInput = document.querySelector("#project-name");
+            
+            controller.createProject(projectNameInput.value);
 
+            renderProjects()
+        }
+    }
 
+    function renderProjects() {
+        const projectsContainer = document.querySelector(".dinamicLoadingProjects");
+
+        projectsContainer.innerHTML = "";
+
+        const projects = controller.getProjects();
+
+        projects.map(project => {
+            const projectNode = document.createElement("div");
+            projectNode.dataset.projectId = project.getId();
+            projectNode.classList.add("project");
+
+            const name = document.createElement("button");
+            name.textContent = project.getName();
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+
+            projectNode.append(name, deleteBtn);
+
+            projectsContainer.append(projectNode);
+        })
     }
 
     return {
@@ -301,7 +331,15 @@ document.addEventListener('click', (e) => {
     }
 
     if (classList.contains("addProjectBtn")) {
+        
+
         manager.addProject();
+    }
+
+    if (classList.contains("createProjectBtn")) {
+        const projectCreationForm = document.querySelector(".projectCreation");
+
+        projectCreationForm.classList.toggle("hidden");
     }
 
     manager.renderTodos()
