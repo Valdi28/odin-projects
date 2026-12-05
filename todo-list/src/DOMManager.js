@@ -1,6 +1,8 @@
 import MainController from "./index.js";
 
 function DOMManager() {
+    let activeProject;
+
     const controller = MainController()
 
     function toggleTodoCreationModal() {
@@ -22,18 +24,28 @@ function DOMManager() {
         const priorityInput = document.querySelector("#priority-select");
         const priority = priorityInput.value;
 
+        const projectInput = document.querySelector("#project-select");
+        const project = controller.getProjectById(projectInput.value)
+
         const form = document.querySelector(".todoModal form")
 
 
 
         if (form.checkValidity()) {
-            controller.createTodo(title, description, dueDate, priority, false, undefined)
+            controller.createTodo(title, description, dueDate, priority, false, project)
         }
 
     }
 
     function renderTodos() {
-        const todos = controller.getTodos();
+        let todos = controller.getTodos();
+
+        if (activeProject) {
+            todos = todos.filter(todo => todo.getProject() == activeProject)
+        }
+
+        console.log(activeProject);
+
 
         const mainNode = document.querySelector(".main .content");
 
@@ -71,7 +83,7 @@ function DOMManager() {
             priority.textContent = `Priority: ${todo.getPriority()}`;
 
             const project = document.createElement("p");
-            project.textContent = `Project: ${todo.getProject()}`;
+            project.textContent = `Project: ${todo.getProject() ? todo.getProject().getName() : "Undefined"}`;
 
             infoDiv.append(title, description, dueDate, priority, project)
 
@@ -97,7 +109,6 @@ function DOMManager() {
             }
         })
 
-        return false;
     }
 
     function deleteTodo(id) {
@@ -120,6 +131,9 @@ function DOMManager() {
 
     function createTodoModal(type, todoId) {
         if (document.querySelector(".todoModal")) return
+
+        const modalBackground = document.createElement("div");
+        modalBackground.classList.add("modalBackground")
 
         const body = document.querySelector("body");
 
@@ -178,6 +192,35 @@ function DOMManager() {
         highPriority.value = "high";
         highPriority.textContent = "High";
 
+        const projectLabel = document.createElement("label");
+        projectLabel.htmlFor = "project-select";
+        projectLabel.textContent = "Project:"
+        const projectSelect = document.createElement("select");
+        projectSelect.id = "project-select";
+        projectSelect.name = "project";
+        projectSelect.required = true;
+
+        const noProject = document.createElement("option");
+        noProject.value = "undefined";
+        noProject.textContent = "No Project";
+
+        const projects = controller.getProjects();
+
+
+        projectSelect.append(noProject);
+        projects.map((project) => {
+            const projectOption = document.createElement("option");
+
+            projectOption.value = project.getId();
+            projectOption.textContent = project.getName();
+
+            projectSelect.append(projectOption);
+
+            if (project == activeProject) {
+                projectOption.defaultSelected = true;
+            }
+        })
+
         priority.append(lowPriority, mediumPriority, highPriority);
 
         const submitBtn = document.createElement("button");
@@ -185,7 +228,7 @@ function DOMManager() {
         submitBtn.classList.add("submitModalBtn");
         submitBtn.textContent = "Add";
 
-        form.append(titleLabel, title, descriptionLabel, description, dueDateLabel, dueDate, priorityLabel, priority, submitBtn);
+        form.append(titleLabel, title, descriptionLabel, description, dueDateLabel, dueDate, priorityLabel, priority, projectLabel, projectSelect, submitBtn);
 
         todoModal.append(header, closeBtn, form);
 
@@ -212,16 +255,16 @@ function DOMManager() {
             dueDate.value = todoDueDate;
             priority.value = todoPriority;
 
-
+            
 
             submitBtn.onclick = () => {
-                controller.editTodo(todoId, title.value, description.value, dueDate.value, priority.value, todoCompleted, todoProject);
+                controller.editTodo(todoId, title.value, description.value, dueDate.value, priority.value, todoCompleted, controller.getProjectById(projectSelect.value));
                 manager.renderTodos();
 
             };
         }
 
-        body.append(todoModal);
+        body.append(modalBackground, todoModal);
     }
 
 
@@ -243,10 +286,10 @@ function DOMManager() {
 
     function addProject() {
         const form = document.querySelector(".projectCreation");
-        
+
         if (form.checkValidity()) {
             const projectNameInput = document.querySelector("#project-name");
-            
+
             controller.createProject(projectNameInput.value);
 
             renderProjects()
@@ -254,6 +297,14 @@ function DOMManager() {
     }
 
     function renderProjects() {
+        const showAllBtn = document.querySelector(".showAllProjects");
+        if (!activeProject) {
+
+            showAllBtn.classList.add("activeProject");
+        } else {
+            showAllBtn.classList.remove("activeProject");
+        }
+
         const projectsContainer = document.querySelector(".dinamicLoadingProjects");
 
         projectsContainer.innerHTML = "";
@@ -267,6 +318,13 @@ function DOMManager() {
 
             const name = document.createElement("button");
             name.textContent = project.getName();
+            name.classList.add("switchProjectBtn")
+
+            if (activeProject && project.getId() == activeProject.getId()) {
+                name.classList.add("activeProject");
+
+                console.log(project.getId() == activeProject.getId());
+            }
 
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "Delete";
@@ -277,6 +335,19 @@ function DOMManager() {
         })
     }
 
+    function setActiveProject(projectId) {
+        if (!projectId) {
+            activeProject = undefined;
+            return
+        }
+
+        const project = controller.getProjectById(projectId);
+
+        activeProject = project;
+
+        renderProjects()
+    }
+
     return {
         toggleTodoCreationModal,
         createTodo,
@@ -284,7 +355,9 @@ function DOMManager() {
         deleteTodo,
         createTodoModal,
         addProject,
-        toggleTodoCompletion
+        toggleTodoCompletion,
+        setActiveProject,
+        renderProjects
     }
 };
 
@@ -296,7 +369,9 @@ document.addEventListener('click', (e) => {
 
     if (classList.contains("closeModal")) {
         const modal = document.querySelector(".todoModal");
+        const modalBackground = document.querySelector(".modalBackground")
         modal.remove()
+        modalBackground.remove()
     }
 
     if (classList.contains("editBtn")) {
@@ -331,7 +406,7 @@ document.addEventListener('click', (e) => {
     }
 
     if (classList.contains("addProjectBtn")) {
-        
+
 
         manager.addProject();
     }
@@ -340,6 +415,18 @@ document.addEventListener('click', (e) => {
         const projectCreationForm = document.querySelector(".projectCreation");
 
         projectCreationForm.classList.toggle("hidden");
+    }
+
+    if (classList.contains("switchProjectBtn")) {
+        const projectNode = e.target.parentElement
+        const projectId = projectNode.dataset.projectId
+
+        manager.setActiveProject(projectId);
+    }
+
+    if (classList.contains("showAllProjects")) {
+        manager.setActiveProject()
+        manager.renderProjects()
     }
 
     manager.renderTodos()

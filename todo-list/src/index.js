@@ -36,6 +36,12 @@ function MainController() {
 
     };
 
+    function getProjectById(id) {
+        const project = projects.filter(project => project.getId() == id)[0]
+
+        return project
+    }
+
     function getTodos(project) {
         if (!project) {
             return todos;
@@ -106,7 +112,8 @@ function MainController() {
         getTodoById,
         setTodos,
         editTodo,
-        toggleTodoCompletion
+        toggleTodoCompletion,
+        getProjectById
     }
 };
 
