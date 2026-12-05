@@ -1,5 +1,7 @@
 function Project() {
     let name;
+    const id = crypto.randomUUID();
+
 
     const project = {}
 
@@ -10,6 +12,10 @@ function Project() {
     project.setName = function (newName) {
         name = newName;
     };
+
+    project.getId = function () {
+        return id
+    }
     
     return project;
 };
