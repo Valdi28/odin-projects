@@ -329,7 +329,11 @@ function DOMManager() {
 
             }
 
-            projectNode.append(name);
+            const deleteBtn = document.createElement("button");
+            deleteBtn.classList.add("projectDeleteBtn");
+            deleteBtn.textContent = "Delete"
+
+            projectNode.append(name, deleteBtn);
 
             projectsContainer.append(projectNode);
         })
@@ -338,6 +342,8 @@ function DOMManager() {
     function setActiveProject(projectId) {
         if (!projectId) {
             activeProject = undefined;
+
+            renderProjects()
             return
         }
 
@@ -365,6 +371,18 @@ function DOMManager() {
 
     }
 
+    function deleteProject(id) {
+        controller.deleteProject(id);
+
+        renderProjects()
+        renderTodos()
+        
+
+        if (activeProject && activeProject.getId() == id) {
+            setActiveProject()
+        }
+    }
+
     return {
         toggleTodoCreationModal,
         createTodo,
@@ -375,7 +393,8 @@ function DOMManager() {
         toggleTodoCompletion,
         setActiveProject,
         renderProjects,
-        loadStoredData
+        loadStoredData,
+        deleteProject
     }
 };
 
@@ -445,6 +464,13 @@ document.addEventListener('click', (e) => {
     if (classList.contains("showAllProjects")) {
         manager.setActiveProject()
         manager.renderProjects()
+    }
+
+    if (classList.contains("projectDeleteBtn")) {
+        const projectNode = e.target.parentElement;
+        const projectId = projectNode.dataset.projectId;
+
+        manager.deleteProject(projectId);
     }
 
     manager.renderTodos()

@@ -91,14 +91,15 @@ function MainController() {
         const todo = getTodoById(id);
         const todoIndex = todos.indexOf(todo);
         
+        console.log(title!=null);
+        
 
-
-        todo.setTitle(title);
-        todo.setDescription(description);
-        todo.setDueDate(dueDate);
-        todo.setPriority(priority);
-        todo.setCompletionStatus(completed);
-        todo.setProjectId(projectId);
+        if (title!=null) todo.setTitle(title);
+        if (description!=null) todo.setDescription(description);
+        if (dueDate!=null) todo.setDueDate(dueDate);
+        if (priority!=null) todo.setPriority(priority);
+        if (completed!=null) todo.setCompletionStatus(completed);
+        if (projectId!=null) todo.setProjectId(projectId);
         
         todos[todoIndex] = todo;
 
@@ -127,6 +128,22 @@ function MainController() {
         return projects;
     };
 
+    function deleteProject(id) {
+        const project = projects.filter(project => project.getId() == id)[0];
+
+        const index = projects.indexOf(project);
+
+        projects.splice(index, 1);
+
+        const projectTodos = todos.filter(todo => todo.getProjectId() == id).map(todo => {
+            editTodo(todo.getId(), null, null, null, null, null, undefined)
+        })
+
+        storage.wipeStorage()
+        storage.saveTodos(todos);
+        storage.saveProjects(projects);
+    }
+
 
     return {
         createProject,
@@ -138,7 +155,8 @@ function MainController() {
         editTodo,
         toggleTodoCompletion,
         getProjectById,
-        setProjects
+        setProjects,
+        deleteProject
     }
 };
 
