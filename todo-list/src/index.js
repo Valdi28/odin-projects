@@ -1,9 +1,16 @@
 import Todo from './todo.js';
 import Project from './project.js';
+import Storage from './persistentStorage.js'
 
 function MainController() {
-    const projects = [];
+    let projects = [];
     let todos = [];
+
+    const storage = Storage()
+
+    function setProjects(newProjects) {
+        projects = newProjects;
+    }
 
     function createProject(name) {
         const project = Project();
@@ -14,6 +21,10 @@ function MainController() {
         
 
         projects.push(project);
+
+        storage.wipeStorage()
+        storage.saveTodos(todos);
+        storage.saveProjects(projects);
 
         return project;
     };
@@ -28,9 +39,14 @@ function MainController() {
         todo.setCompletionStatus(completed);
         todo.setProject(project);
 
-
+        
+        
 
         todos.push(todo);
+
+        storage.wipeStorage()
+        storage.saveTodos(todos);
+        storage.saveProjects(projects);
         return todo;
 
 
@@ -113,7 +129,8 @@ function MainController() {
         setTodos,
         editTodo,
         toggleTodoCompletion,
-        getProjectById
+        getProjectById,
+        setProjects
     }
 };
 

@@ -1,17 +1,16 @@
-function Todo() {
-    let title;
-    let description;
-    let dueDate;
-    let priority;
-    let completed;
+function Todo(title, description, dueDate, priority, completed, projectId, id) {
     let project;
-    const id = crypto.randomUUID();
+    const todoId = id ? id : crypto.randomUUID();
 
     const todo = {};
 
     todo.getId = function () {
-        return id;
+        return todoId;
     };
+
+    todo.setId = function (newId) {
+        todoId = newId;
+    }
 
     todo.getTitle = function () {
         return title;
