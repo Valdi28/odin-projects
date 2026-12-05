@@ -12,8 +12,6 @@ function Storage() {
         const idOrder = [];
 
         todos.map(todo => {
-            localStorage["todos"] = ""
-
             const todoId = todo.getId();
 
             idOrder.push(todoId);
@@ -23,15 +21,15 @@ function Storage() {
             const dueDate = todo.getDueDate();
             const priority = todo.getPriority();
             const completed = todo.getCompletionStatus();
-            const projectId = todo.getProject() ? todo.getProject().getId() : undefined
+            const projectId = todo.getProjectId()
 
-
+            
             
             localStorage.setItem(`todos.${todoId}.title`, title)
             localStorage.setItem(`todos.${todoId}.description`, description)
             localStorage.setItem(`todos.${todoId}.dueDate`, dueDate)
             localStorage.setItem(`todos.${todoId}.priority`, priority)
-            localStorage.setItem(`todos.${todoId}.completed`, completed)
+            localStorage.setItem(`todos.${todoId}.completed`, String(completed))
             localStorage.setItem(`todos.${todoId}.projectId`, projectId)
         })
 
@@ -50,8 +48,10 @@ function Storage() {
             const description = localStorage.getItem(`todos.${id}.description`);
             const dueDate = localStorage.getItem(`todos.${id}.dueDate`);
             const priority = localStorage.getItem(`todos.${id}.priority`);
-            const completed = localStorage.getItem(`todos.${id}.completed`);
+            
+            const completed = localStorage.getItem(`todos.${id}.completed`) == "false" ? false : true
             const projectId = localStorage.getItem(`todos.${id}.projectId`);
+            
             const todo = Todo(title, description, dueDate, priority, completed, projectId, id);
 
             todos.push(todo);
@@ -76,7 +76,6 @@ function Storage() {
 
         localStorage.setItem("projects.idOrder", JSON.stringify(idOrder));
 
-        console.log('storage xdd');
         
     }
     

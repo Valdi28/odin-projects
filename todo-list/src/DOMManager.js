@@ -28,14 +28,14 @@ function DOMManager() {
         const priority = priorityInput.value;
 
         const projectInput = document.querySelector("#project-select");
-        const project = controller.getProjectById(projectInput.value)
+        const projectId = projectInput.value
 
         const form = document.querySelector(".todoModal form")
 
 
 
         if (form.checkValidity()) {
-            controller.createTodo(title, description, dueDate, priority, false, project)
+            controller.createTodo(title, description, dueDate, priority, false, projectId)
         }
 
     }
@@ -43,16 +43,17 @@ function DOMManager() {
     function renderTodos() {
         let todos = controller.getTodos();
 
-        if (activeProject) {
-            todos = todos.filter(todo => todo.getProject() == activeProject)
+        if (activeProject && todos) {
+            todos = todos.filter(todo => todo.getProjectId() == activeProject.getId())
         }
-
-        console.log(activeProject);
-
 
         const mainNode = document.querySelector(".main .content");
 
         mainNode.innerHTML = "";
+
+        if (!todos) return
+
+        
 
         todos.map((todo, index) => {
             const todoNode = document.createElement("div");
@@ -65,7 +66,6 @@ function DOMManager() {
             completedInput.type = "checkbox"
             completedInput.classList.add("completionInput");
             completedInput.checked = todo.getCompletionStatus();
-            console.log(todo.getCompletionStatus());
 
 
             completionDiv.append(completedInput);
@@ -85,10 +85,13 @@ function DOMManager() {
             const priority = document.createElement("p");
             priority.textContent = `Priority: ${todo.getPriority()}`;
 
-            const project = document.createElement("p");
-            project.textContent = `Project: ${todo.getProject() ? todo.getProject().getName() : "Undefined"}`;
+            const projectElement = document.createElement("p");
+            const project = controller.getProjectById(todo.getProjectId())
 
-            infoDiv.append(title, description, dueDate, priority, project)
+            
+            projectElement.textContent = `Project: ${project ? project.getName() : "Undefined"}`;
+
+            infoDiv.append(title, description, dueDate, priority, projectElement)
 
             const buttonsDiv = document.createElement("div");
             buttonsDiv.classList.add("buttonsDiv");
@@ -211,18 +214,16 @@ function DOMManager() {
 
 
         projectSelect.append(noProject);
-        projects.map((project) => {
-            const projectOption = document.createElement("option");
+        if (projects) {
+            projects.map((project) => {
+                const projectOption = document.createElement("option");
 
-            projectOption.value = project.getId();
-            projectOption.textContent = project.getName();
+                projectOption.value = project.getId();
+                projectOption.textContent = project.getName();
 
-            projectSelect.append(projectOption);
-
-            if (project == activeProject) {
-                projectOption.defaultSelected = true;
-            }
-        })
+                projectSelect.append(projectOption);
+            })
+        }
 
         priority.append(lowPriority, mediumPriority, highPriority);
 
@@ -251,17 +252,15 @@ function DOMManager() {
             const todoDueDate = todo.getDueDate();
             const todoPriority = todo.getPriority();
             const todoCompleted = todo.getCompletionStatus();
-            const todoProject = todo.getProject();
 
             title.value = todoTitle
             description.value = todoDescription;
             dueDate.value = todoDueDate;
             priority.value = todoPriority;
-
-            
+            projectSelect.value = todo.getProjectId();
 
             submitBtn.onclick = () => {
-                controller.editTodo(todoId, title.value, description.value, dueDate.value, priority.value, todoCompleted, controller.getProjectById(projectSelect.value));
+                controller.editTodo(todoId, title.value, description.value, dueDate.value, priority.value, todoCompleted, projectSelect.value);
                 manager.renderTodos();
 
             };
@@ -314,6 +313,8 @@ function DOMManager() {
 
         const projects = controller.getProjects();
 
+        if (!projects) return
+
         projects.map(project => {
             const projectNode = document.createElement("div");
             projectNode.dataset.projectId = project.getId();
@@ -326,13 +327,9 @@ function DOMManager() {
             if (activeProject && project.getId() == activeProject.getId()) {
                 name.classList.add("activeProject");
 
-                console.log(project.getId() == activeProject.getId());
             }
 
-            const deleteBtn = document.createElement("button");
-            deleteBtn.textContent = "Delete";
-
-            projectNode.append(name, deleteBtn);
+            projectNode.append(name);
 
             projectsContainer.append(projectNode);
         })
@@ -351,19 +348,20 @@ function DOMManager() {
         renderProjects()
     }
 
-    function loadStoredData () {
+    function loadStoredData() {
         const projects = storage.loadProjects();
-        controller.setProjects(projects);
+        controller.setProjects(projects ? projects : []);
 
         const todos = storage.loadTodos()
 
-        controller.setTodos(todos);
-
-        console.log(projects);
         
+
+        controller.setTodos(todos ? todos : [])
 
         renderProjects();
         renderTodos();
+
+        
 
     }
 
@@ -458,7 +456,6 @@ document.addEventListener("submit", e => {
 })
 
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("page is loaded");
-    
+
     manager.loadStoredData();
 })
