@@ -69,3 +69,11 @@ body {
     flex-direction: column;
     gap: 10px;
 }
+
+.completed {
+    background-color: aqua;
+}
+
+.line {
+    text-decoration: line-through;
+}
