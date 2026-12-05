@@ -17,9 +17,6 @@ function MainController() {
 
         project.setName(name);
 
-        console.log(name);
-        
-
         projects.push(project);
 
         storage.wipeStorage()
@@ -29,7 +26,7 @@ function MainController() {
         return project;
     };
 
-    function createTodo(title, description, dueDate, priority, completed, project) {
+    function createTodo(title, description, dueDate, priority, completed, projectId) {
         const todo = Todo();
 
         todo.setTitle(title);
@@ -37,7 +34,7 @@ function MainController() {
         todo.setDueDate(dueDate);
         todo.setPriority(priority);
         todo.setCompletionStatus(completed);
-        todo.setProject(project);
+        todo.setProjectId(projectId);
 
         
         
@@ -53,7 +50,10 @@ function MainController() {
     };
 
     function getProjectById(id) {
-        const project = projects.filter(project => project.getId() == id)[0]
+        const project = projects.filter(project => {
+            return project.getId() == id
+            
+        })[0]
 
         return project
     }
@@ -68,6 +68,10 @@ function MainController() {
 
     function setTodos(newTodos) {
         todos = newTodos;
+
+        storage.wipeStorage()
+        storage.saveTodos(todos);
+        storage.saveProjects(projects);
     }
 
     function getTodoById(id) {
@@ -82,7 +86,7 @@ function MainController() {
         return undefined
     }
 
-    function editTodo(id, title, description, dueDate, priority, completed, project) {
+    function editTodo(id, title, description, dueDate, priority, completed, projectId) {
 
         const todo = getTodoById(id);
         const todoIndex = todos.indexOf(todo);
@@ -94,12 +98,13 @@ function MainController() {
         todo.setDueDate(dueDate);
         todo.setPriority(priority);
         todo.setCompletionStatus(completed);
-        todo.setProject(project);
-
-        
+        todo.setProjectId(projectId);
         
         todos[todoIndex] = todo;
 
+        storage.wipeStorage()
+        storage.saveTodos(todos);
+        storage.saveProjects(projects);
     }
 
     function toggleTodoCompletion(id) {
@@ -112,6 +117,9 @@ function MainController() {
 
         todos[todoIndex] = todo;
 
+        storage.wipeStorage()
+        storage.saveTodos(todos);
+        storage.saveProjects(projects);
         
     }
 
