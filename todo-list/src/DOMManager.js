@@ -1,8 +1,11 @@
 import MainController from "./index.js";
 
+import Storage from "./persistentStorage.js";
+
 function DOMManager() {
     let activeProject;
 
+    const storage = Storage();
     const controller = MainController()
 
     function toggleTodoCreationModal() {
@@ -348,6 +351,22 @@ function DOMManager() {
         renderProjects()
     }
 
+    function loadStoredData () {
+        const projects = storage.loadProjects();
+        controller.setProjects(projects);
+
+        const todos = storage.loadTodos()
+
+        controller.setTodos(todos);
+
+        console.log(projects);
+        
+
+        renderProjects();
+        renderTodos();
+
+    }
+
     return {
         toggleTodoCreationModal,
         createTodo,
@@ -357,7 +376,8 @@ function DOMManager() {
         addProject,
         toggleTodoCompletion,
         setActiveProject,
-        renderProjects
+        renderProjects,
+        loadStoredData
     }
 };
 
@@ -435,4 +455,10 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener("submit", e => {
     e.preventDefault()
+})
+
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("page is loaded");
+    
+    manager.loadStoredData();
 })
