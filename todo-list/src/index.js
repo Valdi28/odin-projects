@@ -59,7 +59,7 @@ function MainController() {
 
     function editTodo(id, title, description, dueDate, priority, completed, project) {
 
-        const todo = todos.filter(todo => todo.getId() == id)[0];
+        const todo = getTodoById(id);
         const todoIndex = todos.indexOf(todo);
         
 
@@ -77,9 +77,23 @@ function MainController() {
 
     }
 
+    function toggleTodoCompletion(id) {
+        const todo = getTodoById(id);
+        const todoIndex = todos.indexOf(todo);
+
+        const completionStatus = todo.getCompletionStatus();
+
+        todo.setCompletionStatus(completionStatus ? false : true)
+
+        todos[todoIndex] = todo;
+
+        
+    }
+
     function getProjects() {
         return projects;
     };
+
 
     return {
         createProject,
@@ -88,7 +102,8 @@ function MainController() {
         getProjects,
         getTodoById,
         setTodos,
-        editTodo
+        editTodo,
+        toggleTodoCompletion
     }
 };
 

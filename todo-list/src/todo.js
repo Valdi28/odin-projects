@@ -4,7 +4,7 @@ function Todo() {
     let dueDate;
     let priority;
     let completed;
-    let project = undefined;
+    let project;
     const id = crypto.randomUUID();
 
     const todo = {};

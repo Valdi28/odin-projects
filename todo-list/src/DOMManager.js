@@ -27,7 +27,7 @@ function DOMManager() {
 
 
         if (form.checkValidity()) {
-            controller.createTodo(title, description, dueDate, priority)
+            controller.createTodo(title, description, dueDate, priority, false, undefined)
         }
 
     }
@@ -48,6 +48,10 @@ function DOMManager() {
             completionDiv.classList.add("completionDiv");
             const completedInput = document.createElement("input");
             completedInput.type = "checkbox"
+            completedInput.classList.add("completionInput");
+            completedInput.checked = todo.getCompletionStatus();
+            console.log(todo.getCompletionStatus());
+
 
             completionDiv.append(completedInput);
 
@@ -86,6 +90,11 @@ function DOMManager() {
             todoNode.append(completionDiv, infoDiv, buttonsDiv)
 
             mainNode.append(todoNode);
+
+            if (todo.getCompletionStatus() == true) {
+                todoNode.classList.add("completed");
+                title.classList.add("line")
+            }
         })
 
         return false;
@@ -96,9 +105,9 @@ function DOMManager() {
 
 
         if (todo) {
-            
+
             let todos = controller.getTodos()
-            
+
             const todoIndex = todos.indexOf(todo);
 
             todos.splice(todoIndex, 1)
@@ -110,7 +119,7 @@ function DOMManager() {
     }
 
     function createTodoModal(type, todoId) {
-        if(document.querySelector(".todoModal")) return
+        if (document.querySelector(".todoModal")) return
 
         const body = document.querySelector("body");
 
@@ -185,9 +194,9 @@ function DOMManager() {
 
             submitBtn.onclick = () => manager.createTodo();
         } else if (type == "edit") {
-            
+
             const todo = controller.getTodoById(todoId);
-            
+
             header.textContent = "Edit Todo"
             submitBtn.textContent = "Edit";
 
@@ -203,16 +212,39 @@ function DOMManager() {
             dueDate.value = todoDueDate;
             priority.value = todoPriority;
 
-            
+
 
             submitBtn.onclick = () => {
                 controller.editTodo(todoId, title.value, description.value, dueDate.value, priority.value, todoCompleted, todoProject);
                 manager.renderTodos();
-                
+
             };
         }
 
         body.append(todoModal);
+    }
+
+
+
+    function getTodoNodeById(id) {
+        const node = document.querySelector(`div[data-node-id="${id}"]`);
+
+        return node
+    }
+
+    function toggleTodoCompletion(id) {
+        controller.toggleTodoCompletion(id);
+        const currentCompletionStatus = controller.getTodoById(id).getCompletionStatus()
+
+        const node = getTodoNodeById(id);
+
+        manager.renderTodos();
+    }
+
+    function addProject() {
+        const form = document.querySelector("projectCreation");
+
+
     }
 
     return {
@@ -220,7 +252,9 @@ function DOMManager() {
         createTodo,
         renderTodos,
         deleteTodo,
-        createTodoModal
+        createTodoModal,
+        addProject,
+        toggleTodoCompletion
     }
 };
 
@@ -249,11 +283,25 @@ document.addEventListener('click', (e) => {
     if (classList.contains("deleteBtn")) {
         const deleteItem = e.target.parentElement.parentElement;
 
-        
-        
-        const deleteItemId = deleteItem.dataset.nodeId 
+
+
+        const deleteItemId = deleteItem.dataset.nodeId
 
         manager.deleteTodo(deleteItemId)
+    }
+
+    if (classList.contains("completionInput")) {
+        const node = e.target.parentElement.parentElement;
+
+        const nodeId = node.dataset.nodeId;
+
+        manager.toggleTodoCompletion(nodeId);
+
+
+    }
+
+    if (classList.contains("addProjectBtn")) {
+        manager.addProject();
     }
 
     manager.renderTodos()
