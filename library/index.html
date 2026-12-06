@@ -13,18 +13,18 @@
 
     <form class="addBookForm hidden">
         <label for="nameField">Book name</label>
-        <input type="text" id="nameField">
+        <input minlength="3" required type="text" id="nameField">
 
         <label for="authorField">Book author</label>
-        <input type="text" id="authorField">
+        <input minlength="3" required type="text" id="authorField">
 
         <label for="yearField">Book year</label>
-        <input type="text" id="yearField">
+        <input required type="number" id="yearField">
 
         <label for="readedStatus">Readed Status</label>
         <input type="checkbox" id="readedStatusField">
 
-        <button class="submitAddBook">Submit</button>
+        <button type="submit" class="submitAddBook">Submit</button>
     </form>
 
     <table class="books">
