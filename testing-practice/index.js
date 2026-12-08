@@ -1,13 +1,11 @@
-const main = {};
-
-main.capitalize = function (string) {
+function capitalize(string) {
     return string[0].toUpperCase()
 }
 
-main.reverseString = function (string) {
+function reverseString(string) {
     const charactersArr = string.split("");
     
     return charactersArr.reverse().join("");
 }
 
-export default main;
+export {capitalize, reverseString}
