@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather App</title>
     <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
     <h1>Weather App</h1>
 
     <form class="weather-search">
         <label for="query">Query</label>
-        <input type="search" id="query">
+        <input name="query" required type="search" id="query">
 
-        <button type="submit">Submit</button>
+        <button type="submit" id="submit-search">Submit</button>
     </form>
 
-    <div class="loading">
+    <div class="loading hidden">
         LOADING...
     </div>
 
@@ -28,10 +30,7 @@
         <div class="current-weather">
             <div class="tile">
                 <p class="property">Current Weather</p>
-                <div class="data">
-                    <p>Windy</p>
-                    <p class="unit">30ºC</p>
-                </div>
+                <p class="unit">30ºC</p>
             </div>
             <div class="tile">
                 <p class="property">Feels like</p>
@@ -104,4 +103,5 @@
     <script src="./scripts/index.js" type="module"></script>
     <footer>API from <a href="https://www.visualcrossing.com/weather-api/">Visual Crossing</a></footer>
 </body>
+
 </html>
