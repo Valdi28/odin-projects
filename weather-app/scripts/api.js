@@ -1,8 +1,14 @@
 async function fetchWeatherAPI(location) {
-    const request = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/?unitGroup=metric`)
-    const data = await request.json();
+    try {
+        const request = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/?unitGroup=metric`)
+        const data = await request.json();
 
-    return data
+        return data
+    } catch (err) {
+        new Error(err)
+    }
+
+    
 }
 
 function get7DayForecast(data) {
@@ -14,6 +20,7 @@ function get7DayForecast(data) {
         const dayObj = {}
         dayObj.datetime = day.datetime;
         dayObj.temp = day.temp;
+        dayObj.conditions = day.conditions
 
         returnedArray.push(dayObj);
     })
@@ -29,10 +36,12 @@ function getCurrentConditions(data) {
     dataObj.precipProb = data.currentConditions.precipprob
     dataObj.windSpeed = data.currentConditions.windspeed
     dataObj.conditions = data.currentConditions.conditions
-    dataObj.address = data.address
-
 
     return dataObj
 }
 
-export { fetchWeatherAPI, get7DayForecast, getCurrentConditions }
+function getAddress(data) {
+    return data.address
+}
+
+export { get7DayForecast, getAddress, getCurrentConditions, fetchWeatherAPI }

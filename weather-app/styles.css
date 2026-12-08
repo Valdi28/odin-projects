@@ -42,3 +42,7 @@
 .unit {
     font-size: 1.7em;
 }
+
+.hidden {
+    display: none;
+}
