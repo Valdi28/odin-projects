@@ -1,25 +1,25 @@
-import main from ".";
+import {capitalize, reverseString} from ".";
 
 test('banana returns B', () => {
-    expect(main.capitalize('banana')).toBe('B');
+    expect(capitalize('banana')).toBe('B');
 });
 
 test('ROBOT returns R', () => {
-    expect(main.capitalize('ROBOT')).toBe('R');
+    expect(capitalize('ROBOT')).toBe('R');
 });
 
 test('Unicorn returns U', () => {
-    expect(main.capitalize('Unicorn')).toBe('U');
+    expect(capitalize('Unicorn')).toBe('U');
 })
 
 test('Banana returns ananaB', () => {
-    expect(main.reverseString('Banana')).toBe('ananaB');
+    expect(reverseString('Banana')).toBe('ananaB');
 })
 
 test('robot returns tobor', () => {
-    expect(main.reverseString('robot')).toBe('tobor');
+    expect(reverseString('robot')).toBe('tobor');
 });
 
 test('waRRior returns roiRRaw', () => {
-    expect(main.reverseString('waRRior')).toBe('roiRRaw');
+    expect(reverseString('waRRior')).toBe('roiRRaw');
 });
