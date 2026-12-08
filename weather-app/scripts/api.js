@@ -1,15 +1,11 @@
 async function fetchWeatherAPI(location) {
-    try {
-        const request = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/?unitGroup=metric`)
-        const data = await request.json();
 
-        return data
-    } catch (err) {
-        console.log(err);
-        
-    }
+    const request = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/?unitGroup=metric`)
+    const data = await request.json();
 
-    
+    return data
+
+
 }
 
 function get7DayForecast(data) {

@@ -18,6 +18,8 @@
     display: flex;
     justify-content: space-between;
     gap: 10px;
+
+    flex-wrap: wrap;
 }
 
 .week-forecast > .tile {
@@ -37,6 +39,10 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    gap: 10px;
+
+    padding: 20px;
 }
 
 .unit {
