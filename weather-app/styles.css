@@ -1,0 +1,44 @@
+.current-weather {
+    display: grid;
+    grid-template: 1fr 1fr / 1fr 1fr;
+
+    gap: 20px;
+}
+
+.property, .weekday {
+    font-weight: bold;
+}
+
+.tile {
+    background-color: #808080;
+}
+
+.week-forecast {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.week-forecast > .tile {
+    flex: 1;
+    
+}
+
+.data {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.unit {
+    font-size: 1.7em;
+}
