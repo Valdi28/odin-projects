@@ -11,3 +11,15 @@ test('ROBOT returns R', () => {
 test('Unicorn returns U', () => {
     expect(main.capitalize('Unicorn')).toBe('U');
 })
+
+test('Banana returns ananaB', () => {
+    expect(main.reverseString('Banana')).toBe('ananaB');
+})
+
+test('robot returns tobor', () => {
+    expect(main.reverseString('robot')).toBe('tobor');
+});
+
+test('waRRior returns roiRRaw', () => {
+    expect(main.reverseString('waRRior')).toBe('roiRRaw');
+});
