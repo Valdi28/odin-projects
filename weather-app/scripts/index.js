@@ -42,13 +42,23 @@ function DOMHandler() {
             this.renderContent(result)
         })
         .catch(err => {
-            console.log(err);
+            this.handleError(err);
             
         })
         .finally(() => {
             loading.classList.add("hidden");
         })
 
+    }
+
+    obj.handleError = function (errorMessage) {
+        const content = document.querySelector(".content")
+        content.innerHTML = "";
+
+        const error = document.createElement("p");
+        error.textContent = "An error ocurred!!! Maybe that location does not exist? " + errorMessage
+
+        content.append(error)
     }
 
     obj.renderContent = function (data) {
