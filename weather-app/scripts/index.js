@@ -2,8 +2,9 @@ import { get7DayForecast, getAddress, getCurrentConditions, fetchWeatherAPI } fr
 
 function DOMHandler() {
     const obj = {};
+    let weatherData;
 
-    const preferredUnit = "C"
+    let preferredUnit = "C"
 
     function celsiusToPreferredUnit(celsius) {
         if (preferredUnit == "C") {
@@ -14,6 +15,18 @@ function DOMHandler() {
         }
     }
 
+    obj.switchToFarenheit = function (value) {
+        if (value == true) {
+            preferredUnit = "F"
+        } else {
+            preferredUnit = "C"
+        }
+
+        if (weatherData) {
+            obj.renderContent(weatherData)
+        }
+    }
+
     obj.searchHandler = function (value) {
         const data = fetchWeatherAPI(value);
 
@@ -21,7 +34,7 @@ function DOMHandler() {
         loading.classList.remove("hidden")
 
         data.then(result => {
-            console.log(result);
+            weatherData = result;
             
             const content = document.querySelector(".content");
             content.classList.remove("hidden")
@@ -59,12 +72,8 @@ function DOMHandler() {
 
         Object.keys(currentConditions).map(item => {
             if (item == "conditions") return
-            // console.log(currentConditions[item]);
             const tile = document.createElement("div");
             tile.classList.add("tile");
-
-            console.log(item);
-            
             const property = document.createElement("div")
 
             property.classList.add("property");
@@ -84,7 +93,7 @@ function DOMHandler() {
                 unit.textContent = currentConditions[item] + "%"
             } else if (item == "windSpeed") {
                 property.textContent = "Wind Speed"
-                unit.textContent = currentConditions[item] + "km/h"
+                unit.textContent = currentConditions[item] + "Km/h"
             }
 
             tile.append(property, unit);
@@ -132,12 +141,15 @@ function DOMHandler() {
 const handler = DOMHandler();
 
 const searchForm = document.querySelector(".weather-search")
+const farenheitToggle = document.querySelector("#farenheit_toggle")
 
 searchForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const searchTerm = e.target.elements.query
-    console.log(searchTerm.value);
-
     handler.searchHandler(searchTerm.value)
+})
+
+farenheitToggle.addEventListener("change", (e) => {
+    handler.switchToFarenheit(e.target.checked)
 })

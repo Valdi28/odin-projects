@@ -5,7 +5,8 @@ async function fetchWeatherAPI(location) {
 
         return data
     } catch (err) {
-        new Error(err)
+        console.log(err);
+        
     }
 
     
@@ -41,7 +42,7 @@ function getCurrentConditions(data) {
 }
 
 function getAddress(data) {
-    return data.address
+    return data.resolvedAddress
 }
 
 export { get7DayForecast, getAddress, getCurrentConditions, fetchWeatherAPI }
