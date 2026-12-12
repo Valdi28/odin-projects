@@ -1,0 +1,16 @@
+{
+  "name": "recursion",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "fibs.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.17",
+    "jest": "^30.5.2"
+  }
+}
