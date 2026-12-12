@@ -1,5 +1,5 @@
 function fibs(n) {
-    if (n<=0) return undefined
+    if (n<=0) return
     if (n==1) return [0]
     if (n==2) return [0, 1]
 
@@ -15,4 +15,15 @@ function fibs(n) {
     return returnedArr
 }
 
-export default fibs
+function fibsRec(n) { // f(3) = [0, 1, 1]
+    if (n <= 0) return
+    if (n==1) return [0]
+    if (n==2) return [0, 1]
+    
+    const firstNumArray = fibsRec(n-2);
+    const secondNumArray = fibsRec(n-1);
+    
+    return [].concat(secondNumArray, firstNumArray[n-3] + secondNumArray[n-2])
+}
+
+export {fibs, fibsRec}
