@@ -198,3 +198,25 @@ describe('findIndex(value)', () => {
         expect(list.findIndex("4")).toEqual(-1);
     })
 })
+
+describe('toString', () => {
+    test('empty list', () => {
+        const list = LinkedList();
+
+        expect(list.toString()).toBe("");
+    })
+
+    test('list with 3 items', () => {
+        const list = LinkedList();
+
+        list.append(Node("1"))
+        list.append(Node("2"))
+        list.append(Node("3"))
+
+        expect(list.toString()).toEqual("( 1 ) -> ( 2 ) -> ( 3 ) -> null");
+
+        list.append(Node())
+
+        expect(list.toString()).toEqual("( 1 ) -> ( 2 ) -> ( 3 ) -> ( undefined ) -> null");
+    })
+})
