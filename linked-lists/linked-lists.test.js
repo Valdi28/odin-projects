@@ -130,3 +130,26 @@ describe('at(index)', () => {
     })
 })
 
+describe('pop', () => {
+    test('empty list', () => {
+        const list = LinkedList();
+
+        expect(list.pop()).toBe(undefined);
+    })
+
+    test('list with 3 items', () => {
+        const list = LinkedList();
+
+        const node0 = Node("0")
+        const node1 = Node("1")
+        const node2 = Node("2")
+
+        list.append(node0)
+        list.append(node1)
+        list.append(node2)
+
+        expect(list.pop()).toEqual(node0);
+        expect(list.head()).toEqual(node1);
+    })
+})
+

@@ -77,6 +77,15 @@ function LinkedList() {
         return cur
     }
 
+    list.pop = function () {
+        if (!list._head) return undefined
+        const oldHead = list._head
+
+        list._head = list._head.nextNode ? list._head.nextNode : null
+
+        return oldHead
+    }
+
     return list
 }
 
