@@ -153,3 +153,26 @@ describe('pop', () => {
     })
 })
 
+describe('contains', () => {
+    test('empty list', () => {
+        const list = LinkedList();
+
+        expect(list.contains("abc")).toBe(false);
+    })
+
+    test('list with 3 items', () => {
+        const list = LinkedList();
+
+        const node0 = Node()
+        const node1 = Node()
+        const node2 = Node("2")
+
+        list.append(node0)
+        list.append(node1)
+        list.append(node2)
+
+        expect(list.contains("2")).toEqual(true);
+        expect(list.contains("4")).toEqual(false);
+    })
+})
+
