@@ -100,3 +100,33 @@ describe('tail', () => {
     })
 })
 
+describe('at(index)', () => {
+    test('empty list', () => {
+        const list = LinkedList();
+
+        expect(list.at(3)).toBe(undefined);
+    })
+
+    test('list with 3 items', () => {
+        const list = LinkedList();
+        const tailNode = Node()
+
+        list.append(Node())
+        list.append(Node())
+        list.append(tailNode)
+
+        expect(list.at(2)).toBe(tailNode);
+    })
+
+    test('no node at that index', () => {
+        const list = LinkedList();
+        const tailNode = Node()
+
+        list.append(Node())
+        list.append(Node())
+        list.append(tailNode)
+
+        expect(list.at(4)).toBe(undefined);
+    })
+})
+
