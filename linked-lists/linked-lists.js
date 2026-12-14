@@ -7,25 +7,25 @@ function Node(value = null, nextNode = null) {
 function LinkedList() {
     const list = {};
 
-    list.head = null;
+    list._head = null;
 
     list.append = function (node) {
-        if (!list.head) {
-            list.head = node;
+        if (!list._head) {
+            list._head = node;
         } else {
-            let item = list.head;
+            let cur = list._head;
 
-            while (item.nextNode != null) {
-                item = item.nextNode
+            while (cur.nextNode != null) {
+                cur = cur.nextNode
             }
 
-            item.nextNode = node
+            cur.nextNode = node
         }
     }
 
     list.prepend = function (node) {
-        const oldHead = list.head;
-        list.head = node;
+        const oldHead = list._head;
+        list._head = node;
 
         if (!oldHead) return
 
@@ -33,21 +33,38 @@ function LinkedList() {
     }
 
     list.size = function () {
-        console.log(list.head);
-        if (!list.head) return 0
+        console.log(list._head);
+        if (!list._head) return 0
 
         let count = 1;
-        let item = list.head;
+        let cur = list._head;
         
-        console.log('aaa', !item.nextNode);
+        console.log('aaa', !cur.nextNode);
         
-        while (item.nextNode) {
+        while (cur.nextNode) {
             count++;
 
-            item = item.nextNode;
+            cur = cur.nextNode;
         }
 
         return count;
+    }
+
+    list.head = function () {
+        if (!list._head) return undefined
+
+        return list._head
+    }
+
+    list.tail = function () {
+        if (!list._head) return undefined
+        let cur = list._head;
+
+        while (cur.nextNode) {
+            cur = cur.nextNode;
+        }
+
+        return cur;
     }
 
     return list
