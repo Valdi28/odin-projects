@@ -90,8 +90,6 @@ function LinkedList() {
         if (!list._head) return false
 
         let cur = list._head;
-
-        console.log(cur.value);
         
         while (cur.value !== value) {
             if (!cur.nextNode) return false
@@ -99,6 +97,21 @@ function LinkedList() {
         }
 
         return true
+    }
+
+    list.findIndex = function (value) {
+        
+        let cur = list._head;
+        if (!cur) return -1
+        let index = 0;
+        
+        while (cur.value != value) {
+            index++;
+            if (!cur.nextNode) return -1
+            cur = cur.nextNode;
+        }
+
+        return index
     }
 
     return list

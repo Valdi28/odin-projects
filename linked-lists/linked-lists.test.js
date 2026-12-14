@@ -176,3 +176,25 @@ describe('contains', () => {
     })
 })
 
+describe('findIndex(value)', () => {
+    test('empty list', () => {
+        const list = LinkedList();
+
+        expect(list.findIndex("abc")).toBe(-1);
+    })
+
+    test('list with 3 items', () => {
+        const list = LinkedList();
+
+        const node0 = Node()
+        const node1 = Node("2")
+        const node2 = Node("2")
+
+        list.append(node0)
+        list.append(node1)
+        list.append(node2)
+
+        expect(list.findIndex("2")).toEqual(1);
+        expect(list.findIndex("4")).toEqual(-1);
+    })
+})
