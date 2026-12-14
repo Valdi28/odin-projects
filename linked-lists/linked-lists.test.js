@@ -251,3 +251,50 @@ describe('insertAt(index, ...values)', () => {
         }).toThrow(RangeError);
     })
 })
+
+describe('removeAt(index)', () => {
+    test('remove a value on a valid index', () => {
+        const list = LinkedList();
+
+        list.append(Node("0"))
+        list.append(Node("1"))
+        list.append(Node("1"))
+        list.append(Node("2"))
+
+        list.removeAt(1)
+
+        expect(list.at(0).value).toBe("0");
+        expect(list.at(1).value).toBe("1");
+        expect(list.at(2).value).toBe("2");
+    })
+
+    test('remove first value', () => {
+        const list = LinkedList();
+
+        const deletedNode = Node("0")
+        const newHeadNode = Node("1")
+
+        list.append(deletedNode)
+        list.append(newHeadNode)
+
+        list.removeAt(0)
+
+        expect(list.at(0)).toBe(newHeadNode);
+    })
+
+    test('throw RangeError on invalid index', () => {
+        const list = LinkedList();
+
+        expect(() => {
+            list.removeAt(5)
+        }).toThrow(RangeError);
+
+        const list2 = LinkedList();
+        list2.append(Node())
+        list2.append(Node())
+
+        expect(() => {
+            list2.removeAt(5, "1", "2")
+        }).toThrow(RangeError);
+    })
+})

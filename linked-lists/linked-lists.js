@@ -161,6 +161,35 @@ function LinkedList() {
         }
     }
 
+    list.removeAt = function (index) {
+        
+        const errMsg = `The entered index is bigger than the length of the list.`
+        let cur = list._head;
+        let prev;
+        let actualIndex = 0;
+        if (!cur) throw new RangeError(errMsg);
+        if (index == 0) {
+            list.pop();
+            return
+        }
+
+        while (cur) {
+            if (index > actualIndex && !cur.nextNode) throw new RangeError(errMsg);
+            if (!cur.nextNode) break
+
+            if (index == actualIndex) {
+                prev.nextNode = cur.nextNode;
+                cur.nextNode = null;
+                return
+            }
+            
+            prev = cur;
+            cur = cur.nextNode;
+            
+            actualIndex++;
+        }
+    }
+
     return list
 }
 
