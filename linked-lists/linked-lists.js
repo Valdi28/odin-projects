@@ -33,13 +33,10 @@ function LinkedList() {
     }
 
     list.size = function () {
-        console.log(list._head);
         if (!list._head) return 0
 
         let count = 1;
         let cur = list._head;
-        
-        console.log('aaa', !cur.nextNode);
         
         while (cur.nextNode) {
             count++;
@@ -65,6 +62,19 @@ function LinkedList() {
         }
 
         return cur;
+    }
+
+    list.at = function (index) {
+        if (!list._head) return undefined
+
+        let cur = list._head;
+
+        for (let i = 0; i<index; i++) {
+            if (!cur.nextNode) return undefined
+            cur = cur.nextNode;
+        }
+
+        return cur
     }
 
     return list
