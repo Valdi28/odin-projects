@@ -8,7 +8,7 @@ describe('append', () => {
 
         list.append(node1);
 
-        expect(list.head).toEqual(node1)
+        expect(list.head()).toEqual(node1)
     })
 
     test('append to a list with one element', () => {
@@ -20,7 +20,7 @@ describe('append', () => {
         list.append(node1);
         list.append(node2);
 
-        expect(list.head.nextNode).toEqual(node2)
+        expect(list.head().nextNode).toEqual(node2)
     })
 
     test('append to a list with two elements', () => {
@@ -34,7 +34,7 @@ describe('append', () => {
         list.append(node2);
         list.append(node3);
 
-        expect(list.head.nextNode.nextNode).toEqual(node3)
+        expect(list.head().nextNode.nextNode).toEqual(node3)
     })
 })
 
@@ -46,7 +46,7 @@ describe('prepend', () => {
 
         list.prepend(node1);
 
-        expect(list.head).toEqual(node1)
+        expect(list.head()).toEqual(node1)
     })
 
     test('prepend to a list with one element', () => {
@@ -58,8 +58,8 @@ describe('prepend', () => {
         list.prepend(node1);
         list.prepend(node2);
 
-        expect(list.head).toEqual(node2)
-        expect(list.head.nextNode).toEqual(node1)
+        expect(list.head()).toEqual(node2)
+        expect(list.head().nextNode).toEqual(node1)
     })
 })
 
@@ -80,3 +80,23 @@ describe('size', () => {
         expect(list.size()).toBe(3);
     })
 })
+
+describe('tail', () => {
+    test('empty list', () => {
+        const list = LinkedList();
+
+        expect(list.tail()).toBe(undefined);
+    })
+
+    test('list with 3 items', () => {
+        const list = LinkedList();
+        const tailNode = Node()
+
+        list.append(Node())
+        list.append(Node())
+        list.append(tailNode)
+
+        expect(list.tail()).toBe(tailNode);
+    })
+})
+
