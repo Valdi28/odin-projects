@@ -114,6 +114,20 @@ function LinkedList() {
         return index
     }
 
+    list.toString = function () {
+        let string = "";
+        let cur = list._head;
+        if (!cur) return string
+
+        while (cur) {
+            string += `( ${cur.value || undefined} ) -> `
+            cur = cur.nextNode;
+        }
+        string += "null"
+
+        return string
+    }
+
     return list
 }
 
