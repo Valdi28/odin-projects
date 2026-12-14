@@ -62,3 +62,21 @@ describe('prepend', () => {
         expect(list.head.nextNode).toEqual(node1)
     })
 })
+
+describe('size', () => {
+    test('empty list should return 0', () => {
+        const list = LinkedList();
+
+        expect(list.size()).toBe(0);
+    })
+
+    test('list with 3 items', () => {
+        const list = LinkedList();
+
+        list.append(Node())
+        list.append(Node())
+        list.append(Node())
+
+        expect(list.size()).toBe(3);
+    })
+})

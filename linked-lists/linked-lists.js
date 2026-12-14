@@ -32,6 +32,24 @@ function LinkedList() {
         node.nextNode = oldHead;
     }
 
+    list.size = function () {
+        console.log(list.head);
+        if (!list.head) return 0
+
+        let count = 1;
+        let item = list.head;
+        
+        console.log('aaa', !item.nextNode);
+        
+        while (item.nextNode) {
+            count++;
+
+            item = item.nextNode;
+        }
+
+        return count;
+    }
+
     return list
 }
 
