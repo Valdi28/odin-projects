@@ -23,6 +23,15 @@ function LinkedList() {
         }
     }
 
+    list.prepend = function (node) {
+        const oldHead = list.head;
+        list.head = node;
+
+        if (!oldHead) return
+
+        node.nextNode = oldHead;
+    }
+
     return list
 }
 
