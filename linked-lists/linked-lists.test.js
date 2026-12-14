@@ -220,3 +220,34 @@ describe('toString', () => {
         expect(list.toString()).toEqual("( 1 ) -> ( 2 ) -> ( 3 ) -> ( undefined ) -> null");
     })
 })
+
+describe('insertAt(index, ...values)', () => {
+    test('insert 3 values', () => {
+        const list = LinkedList();
+
+        list.append(Node("0"))
+        list.append(Node("4"))
+        list.append(Node("5"))
+
+        list.insertAt(1, "1", "2", "3")
+
+        expect(list.at(1).value).toBe("1");
+        expect(list.at(2).value).toBe("2");
+        expect(list.at(3).value).toBe("3");
+        expect(list.at(4).value).toBe("4");
+    })
+
+    test('throw RangeError on invalid index', () => {
+        const list = LinkedList();
+
+        expect(() => {
+            list.insertAt(5, "1", "2")
+        }).toThrow(RangeError);
+
+        const list2 = LinkedList();
+        list2.append(Node())
+        expect(() => {
+            list2.insertAt(5, "1", "2")
+        }).toThrow(RangeError);
+    })
+})

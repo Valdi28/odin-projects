@@ -37,7 +37,7 @@ function LinkedList() {
 
         let count = 1;
         let cur = list._head;
-        
+
         while (cur.nextNode) {
             count++;
 
@@ -69,7 +69,7 @@ function LinkedList() {
 
         let cur = list._head;
 
-        for (let i = 0; i<index; i++) {
+        for (let i = 0; i < index; i++) {
             if (!cur.nextNode) return undefined
             cur = cur.nextNode;
         }
@@ -90,7 +90,7 @@ function LinkedList() {
         if (!list._head) return false
 
         let cur = list._head;
-        
+
         while (cur.value !== value) {
             if (!cur.nextNode) return false
             cur = cur.nextNode;
@@ -100,11 +100,11 @@ function LinkedList() {
     }
 
     list.findIndex = function (value) {
-        
+
         let cur = list._head;
         if (!cur) return -1
         let index = 0;
-        
+
         while (cur.value != value) {
             index++;
             if (!cur.nextNode) return -1
@@ -126,6 +126,39 @@ function LinkedList() {
         string += "null"
 
         return string
+    }
+
+    list.insertAt = function (index, ...values) {
+        const errMsg = `The entered index is bigger than the length of the list.`
+        let cur = list._head;
+        let prev;
+        let actualIndex = 0;
+        if (!values) return
+        if (!cur) throw new RangeError(errMsg);
+
+        const nodes = values.map(value => Node(value))
+            .map((node, ind, array) => {
+                if (ind !== (array.length - 1)) {
+                    node.nextNode = array[ind + 1]
+                }
+
+                return node
+            })
+
+
+        while (cur) {
+            if (index > actualIndex && !cur.nextNode) throw new RangeError(errMsg);
+            if (!cur.nextNode) break
+
+            prev = cur;
+            cur = cur.nextNode;
+            actualIndex++;
+
+            if (index === actualIndex) {
+                prev.nextNode = nodes[0];
+                nodes[nodes.length - 1].nextNode = cur;
+            }
+        }
     }
 
     return list
