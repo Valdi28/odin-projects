@@ -4,37 +4,28 @@ describe('append', () => {
     test('append to empty list', () => {
         const list = LinkedList()
 
-        const node1 = Node("node1")
+        list.append("node1");
 
-        list.append(node1);
-
-        expect(list.head()).toEqual(node1)
+        expect(list.head().value).toEqual("node1")
     })
 
     test('append to a list with one element', () => {
         const list = LinkedList()
 
-        const node1 = Node("node1")
-        const node2 = Node("node2");
+        list.append("node1");
+        list.append("node2");
 
-        list.append(node1);
-        list.append(node2);
-
-        expect(list.head().nextNode).toEqual(node2)
+        expect(list.head().nextNode.value).toEqual("node2")
     })
 
     test('append to a list with two elements', () => {
         const list = LinkedList()
 
-        const node1 = Node("node1")
-        const node2 = Node("node2");
-        const node3 = Node("node3");
+        list.append("node1");
+        list.append("node2");
+        list.append("node3");
 
-        list.append(node1);
-        list.append(node2);
-        list.append(node3);
-
-        expect(list.head().nextNode.nextNode).toEqual(node3)
+        expect(list.head().nextNode.nextNode.value).toEqual("node3")
     })
 })
 
@@ -42,24 +33,19 @@ describe('prepend', () => {
     test('prepend to empty list', () => {
         const list = LinkedList()
 
-        const node1 = Node("node1")
+        list.prepend("node1");
 
-        list.prepend(node1);
-
-        expect(list.head()).toEqual(node1)
+        expect(list.head().value).toEqual("node1")
     })
 
     test('prepend to a list with one element', () => {
         const list = LinkedList()
 
-        const node1 = Node("node1")
-        const node2 = Node("node2");
+        list.prepend("node1");
+        list.prepend("node2");
 
-        list.prepend(node1);
-        list.prepend(node2);
-
-        expect(list.head()).toEqual(node2)
-        expect(list.head().nextNode).toEqual(node1)
+        expect(list.head().value).toEqual("node2")
+        expect(list.head().nextNode.value).toEqual("node1")
     })
 })
 
@@ -73,9 +59,9 @@ describe('size', () => {
     test('list with 3 items', () => {
         const list = LinkedList();
 
-        list.append(Node())
-        list.append(Node())
-        list.append(Node())
+        list.append("")
+        list.append("")
+        list.append("")
 
         expect(list.size()).toBe(3);
     })
@@ -90,13 +76,12 @@ describe('tail', () => {
 
     test('list with 3 items', () => {
         const list = LinkedList();
-        const tailNode = Node()
 
-        list.append(Node())
-        list.append(Node())
-        list.append(tailNode)
+        list.append("0")
+        list.append("1")
+        list.append("2")
 
-        expect(list.tail()).toBe(tailNode);
+        expect(list.tail().value).toBe("2");
     })
 })
 
@@ -109,22 +94,20 @@ describe('at(index)', () => {
 
     test('list with 3 items', () => {
         const list = LinkedList();
-        const tailNode = Node()
 
-        list.append(Node())
-        list.append(Node())
-        list.append(tailNode)
+        list.append("0")
+        list.append("1")
+        list.append("2")
 
-        expect(list.at(2)).toBe(tailNode);
+        expect(list.at(2).value).toBe("2");
     })
 
     test('no node at that index', () => {
         const list = LinkedList();
-        const tailNode = Node()
 
-        list.append(Node())
-        list.append(Node())
-        list.append(tailNode)
+        list.append()
+        list.append()
+        list.append()
 
         expect(list.at(4)).toBe(undefined);
     })
@@ -140,16 +123,12 @@ describe('pop', () => {
     test('list with 3 items', () => {
         const list = LinkedList();
 
-        const node0 = Node("0")
-        const node1 = Node("1")
-        const node2 = Node("2")
+        list.append("0")
+        list.append("1")
+        list.append("2")
 
-        list.append(node0)
-        list.append(node1)
-        list.append(node2)
-
-        expect(list.pop()).toEqual(node0);
-        expect(list.head()).toEqual(node1);
+        expect(list.pop().value).toEqual("0");
+        expect(list.head().value).toEqual("1");
     })
 })
 
@@ -163,13 +142,9 @@ describe('contains', () => {
     test('list with 3 items', () => {
         const list = LinkedList();
 
-        const node0 = Node()
-        const node1 = Node()
-        const node2 = Node("2")
-
-        list.append(node0)
-        list.append(node1)
-        list.append(node2)
+        list.append("0")
+        list.append("1")
+        list.append("2")
 
         expect(list.contains("2")).toEqual(true);
         expect(list.contains("4")).toEqual(false);
@@ -190,9 +165,9 @@ describe('findIndex(value)', () => {
         const node1 = Node("2")
         const node2 = Node("2")
 
-        list.append(node0)
-        list.append(node1)
-        list.append(node2)
+        list.append("1")
+        list.append("2")
+        list.append("2")
 
         expect(list.findIndex("2")).toEqual(1);
         expect(list.findIndex("4")).toEqual(-1);
@@ -209,15 +184,15 @@ describe('toString', () => {
     test('list with 3 items', () => {
         const list = LinkedList();
 
-        list.append(Node("1"))
-        list.append(Node("2"))
-        list.append(Node("3"))
+        list.append("1")
+        list.append("2")
+        list.append("3")
 
         expect(list.toString()).toEqual("( 1 ) -> ( 2 ) -> ( 3 ) -> null");
 
-        list.append(Node())
+        list.append()
 
-        expect(list.toString()).toEqual("( 1 ) -> ( 2 ) -> ( 3 ) -> ( undefined ) -> null");
+        expect(list.toString()).toEqual("( 1 ) -> ( 2 ) -> ( 3 ) -> ( null ) -> null");
     })
 })
 
@@ -225,9 +200,9 @@ describe('insertAt(index, ...values)', () => {
     test('insert 3 values', () => {
         const list = LinkedList();
 
-        list.append(Node("0"))
-        list.append(Node("4"))
-        list.append(Node("5"))
+        list.append("0")
+        list.append("4")
+        list.append("5")
 
         list.insertAt(1, "1", "2", "3")
 
@@ -256,10 +231,10 @@ describe('removeAt(index)', () => {
     test('remove a value on a valid index', () => {
         const list = LinkedList();
 
-        list.append(Node("0"))
-        list.append(Node("1"))
-        list.append(Node("1"))
-        list.append(Node("2"))
+        list.append("0")
+        list.append("1")
+        list.append("1")
+        list.append("2")
 
         list.removeAt(1)
 
@@ -271,15 +246,13 @@ describe('removeAt(index)', () => {
     test('remove first value', () => {
         const list = LinkedList();
 
-        const deletedNode = Node("0")
-        const newHeadNode = Node("1")
 
-        list.append(deletedNode)
-        list.append(newHeadNode)
+        list.append("0")
+        list.append("1")
 
         list.removeAt(0)
 
-        expect(list.at(0)).toBe(newHeadNode);
+        expect(list.at(0).value).toBe("1");
     })
 
     test('throw RangeError on invalid index', () => {

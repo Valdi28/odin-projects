@@ -9,7 +9,9 @@ function LinkedList() {
 
     list._head = null;
 
-    list.append = function (node) {
+    list.append = function (value) {
+        const node = Node(value)
+
         if (!list._head) {
             list._head = node;
         } else {
@@ -23,7 +25,9 @@ function LinkedList() {
         }
     }
 
-    list.prepend = function (node) {
+    list.prepend = function (value) {
+        const node = Node(value);
+
         const oldHead = list._head;
         list._head = node;
 
@@ -120,7 +124,7 @@ function LinkedList() {
         if (!cur) return string
 
         while (cur) {
-            string += `( ${cur.value || undefined} ) -> `
+            string += `( ${cur.value || null} ) -> `
             cur = cur.nextNode;
         }
         string += "null"
