@@ -86,6 +86,21 @@ function LinkedList() {
         return oldHead
     }
 
+    list.contains = function (value) {
+        if (!list._head) return false
+
+        let cur = list._head;
+
+        console.log(cur.value);
+        
+        while (cur.value !== value) {
+            if (!cur.nextNode) return false
+            cur = cur.nextNode;
+        }
+
+        return true
+    }
+
     return list
 }
 
