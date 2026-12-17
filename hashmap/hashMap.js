@@ -3,19 +3,19 @@ function HashMap() {
 
     const initialCapacity = 16;
     let capacity = initialCapacity;
-    let loadFactor = 0.5;
-    
+    let loadFactor = 0.75;
+
     let buckets = new Array(capacity);
 
     hMap.hash = function (key) {
         let hashCode = 0;
 
         key = String(key)
-        
         const primeNumber = 31;
-        key.split("").forEach((_, index) => {
-            hashCode = (hashCode * primeNumber + key.charCodeAt(index)) % capacity;
-        })
+
+        for (let i = 0; i < key.length; i++) {
+            hashCode = (hashCode * primeNumber + key.charCodeAt(i)) % capacity;
+        }
 
         return hashCode
     }
@@ -23,63 +23,99 @@ function HashMap() {
     hMap.set = function (key, value) {
         const index = this.hash(key)
 
-        buckets[index] = [key, value]
+        if (!buckets[index]) buckets[index] = []
 
-        const nonEmptyBuckets = buckets.filter(bucket => bucket)
+        if (this.has(key)) {
+            buckets[index].forEach((item, itemIndex) => {
+                if (item[0] === key) {
 
-        if (nonEmptyBuckets.length >= (capacity * loadFactor)) {
+                    item[1] = value
+                }
+
+                buckets[index][itemIndex] = item
+            })
+        } else {
+
+            buckets[index].push([key, value])
+        }
+
+        if (hMap.length() >= (capacity * loadFactor)) {
             capacity *= 2;
             const newBuckets = new Array(capacity);
 
-            nonEmptyBuckets.forEach((bucket) => {
-                const bucketKey = bucket[0];
-                const bucketValue = bucket[1];
 
-                const bucketIndex = this.hash(bucketKey)
+            hMap.entries().forEach((item) => {
+                const index = this.hash(item[0])
 
-                
-                newBuckets[bucketIndex] = [bucketKey, bucketValue];
-                
+                if (!newBuckets[index]) {
+                    newBuckets[index] = [];
+
+                }
+
+
+                newBuckets[index].push([item[0], item[1]])
             })
-            
+
             buckets = newBuckets
         }
-        
+
 
     }
 
     hMap.get = function (key) {
-        let returnedIndex;
+        const index = this.hash(key);
+        let found = false;
+        if (!buckets[index]) return
 
-        buckets.forEach((bucket, index) => {
-            if (bucket[0] === key) returnedIndex = index
+        buckets[index].map(item => {
+
+            if (item[0].includes(key)) found = true
         })
-        
-        return returnedIndex
+        return found ? index : undefined
+
     }
 
     hMap.has = function (key) {
-        let hasItem = false;
+        if (this.get(key) !== undefined) return true
 
-        buckets.forEach((bucket, index) => {
-            if (bucket[0] === key) hasItem = true;
-        })
-        
-        return hasItem
+        return false
     }
 
     hMap.remove = function (key) {
         const index = this.get(key);
 
-        if(!index) return false
+        if (!index) return false
 
-        delete buckets[index]
+        let indexToRemove;
 
-        return true
+        buckets[index].map((item, itemIndex) => {
+            if (item[0] === key) {
+                indexToRemove = itemIndex;
+            }
+        })
+
+        if (indexToRemove !== undefined) {
+
+            buckets[index].splice(indexToRemove, 1)
+
+            if (buckets[index].length === 0) {
+                delete buckets[index]
+            }
+
+            return true
+        } else {
+            return false
+        }
     }
 
     hMap.length = function () {
-        return buckets.filter(bucket => bucket).length
+        let length = 0;
+        buckets.map(bucket => {
+            if (bucket) bucket.map(() => length++)
+        })
+
+
+        return length
     }
 
     hMap.clear = function () {
@@ -87,6 +123,35 @@ function HashMap() {
         buckets = new Array(capacity)
     }
 
+    hMap.keys = function () {
+        const keys = []
+
+        buckets.map(bucket => bucket.forEach((item) => {
+            keys.push(item[0])
+        }))
+
+        return keys
+    }
+
+    hMap.values = function () {
+        const values = []
+
+        buckets.map(bucket => bucket.forEach((item) => {
+            values.push(item[1])
+        }))
+
+        return values
+    }
+
+    hMap.entries = function () {
+        const entries = []
+
+        buckets.map(bucket => bucket.forEach((item) => {
+            entries.push([item[0], item[1]])
+        }))
+
+        return entries
+    }
+
     return hMap
 }
-
