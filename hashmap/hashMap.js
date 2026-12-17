@@ -1,7 +1,8 @@
 function HashMap() {
     const hMap = {};
 
-    let capacity = 16;
+    const initialCapacity = 16;
+    let capacity = initialCapacity;
     let loadFactor = 0.5;
     
     let buckets = new Array(capacity);
@@ -47,57 +48,45 @@ function HashMap() {
 
     }
 
+    hMap.get = function (key) {
+        let returnedIndex;
+
+        buckets.forEach((bucket, index) => {
+            if (bucket[0] === key) returnedIndex = index
+        })
+        
+        return returnedIndex
+    }
+
+    hMap.has = function (key) {
+        let hasItem = false;
+
+        buckets.forEach((bucket, index) => {
+            if (bucket[0] === key) hasItem = true;
+        })
+        
+        return hasItem
+    }
+
+    hMap.remove = function (key) {
+        const index = this.get(key);
+
+        if(!index) return false
+
+        delete buckets[index]
+
+        return true
+    }
+
+    hMap.length = function () {
+        return buckets.filter(bucket => bucket).length
+    }
+
+    hMap.clear = function () {
+        capacity = initialCapacity;
+        buckets = new Array(capacity)
+    }
+
     return hMap
 }
-
-const hm = HashMap()
-
-hm.set(15, "a")
-hm.set("aaa", "a")
-hm.set("aba", "a")
-hm.set("aca", "a")
-hm.set("aka", "a")
-hm.set("ada", "a")
-hm.set("aea", "a")
-hm.set("afa", "a")
-hm.set("aga", "a")
-hm.set("aha", "a")
-hm.set("aia", "a")
-hm.set("aja", "a")
-
-hm.set("aaa", "a")
-hm.set("abb", "a")
-hm.set("acc", "a")
-hm.set("akd", "a")
-hm.set("ade", "a")
-hm.set("aef", "a")
-hm.set("afg", "a")
-hm.set("agh", "a")
-hm.set("ahi", "a")
-hm.set("aij", "a")
-hm.set("ajk", "a")
-
-
-hm.set("aal", "a")
-hm.set("abm", "a")
-hm.set("acn", "a")
-hm.set("ako", "a")
-hm.set("adp", "a")
-hm.set("aefq", "a")
-hm.set("afgt", "a")
-hm.set("aghs", "a")
-hm.set("asadhi", "a")
-hm.set("aasdij", "a")
-hm.set("aasdasdjfdask", "a")
-hm.set("aasadsdal", "a")
-hm.set("absaddsadsam", "a")
-hm.set("aadsdascn", "a")
-hm.set("aasdsako", "a")
-hm.set("aasdd345sadp", "a")
-hm.set("asadfaefq", "a")
-hm.set("affadasdgt", "a")
-hm.set("agasdfahs", "a")
-hm.set("asadgaffashi", "a")
-hm.set("aasfadsssdij", "a")
-hm.set("ajfaG32fsasdask", "a")
 
