@@ -1,0 +1,68 @@
+*, *::after, *::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #008000;
+}
+
+.main {
+    position: absolute;
+    background-color: #ff0000;
+    width: 90vw;
+    height: 85vh;
+    padding: 20px;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
+
+.gameboards {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.player {
+    flex: 1;
+}
+.player h2 {
+    text-align: center;
+}
+
+.gameboard {
+}
+
+.rows {
+    display: flex;
+}
+
+.row {
+    display: flex;
+}
+
+.cell {
+    border: 1px solid #000;
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+}
+
+.ship {
+    background-color: greenyellow;
+}
+
+.sunk {
+    background-color: #747272;
+}
+
+.enemy-ship {
+    background-color: #ff0000;
+}
+
+.enemy-sunk {
+    background-color: #ffff00;
+    border: 8px solid black;
+}
