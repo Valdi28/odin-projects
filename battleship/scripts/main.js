@@ -4,7 +4,7 @@ function Ship(length) {
     ship.length = length;
     ship.hits = 0;
 
-    ship.hit = function() {
+    ship.hit = function () {
         if (this.hits < this.length) {
             this.hits++;
         }
@@ -16,4 +16,84 @@ function Ship(length) {
     return ship;
 }
 
-export {Ship}
+function Gameboard() {
+    const gb = {};
+
+    gb.grid = [];
+    for (let i = 0; i < 10; i++) {
+        const row = [];
+        for (let j = 0; j < 10; j++) {
+            row.push({
+                ship: null,
+                attacked: false
+            })
+        }
+        gb.grid.push(row)
+    }
+
+    gb.isValidShipPlacement = function (startCoords, endCoords) {
+        const horizontalChange = endCoords[0] - startCoords[0];
+        const verticalChange = endCoords[1] - startCoords[1];
+
+        if (verticalChange && horizontalChange) return false
+        const change = horizontalChange ? horizontalChange : verticalChange
+        let valid = true;
+
+        for (let i = 0; i <= Math.abs(change); i) {
+
+            const y = horizontalChange ?
+                startCoords[1] :
+                startCoords[1] - i;
+
+            const x = horizontalChange ?
+                startCoords[0] - i :
+                startCoords[0];
+
+            console.log(gb.grid[x][y], x, y);
+
+            if (gb.grid[y][x].ship) {
+                valid = false;
+            }
+
+            change < 0 ? i++ : i--;
+        }
+
+        return valid
+
+    }
+
+    gb.placeShip = function (startCoords, endCoords) { // [ x, y ]
+        const horizontalChange = endCoords[0] - startCoords[0];
+        const verticalChange = endCoords[1] - startCoords[1];
+
+        if (!this.isValidShipPlacement(startCoords, endCoords)) return -1
+
+        if (verticalChange && horizontalChange) return -1
+        const change = horizontalChange ? horizontalChange : verticalChange
+
+        const ship = Ship(Math.abs(change) + 1)
+
+        for (let i = 0; i <= Math.abs(change); i) {
+
+            const y = horizontalChange ?
+                startCoords[1] :
+                startCoords[1] - i;
+
+            const x = horizontalChange ?
+                startCoords[0] - i :
+                startCoords[0]
+
+            gb.grid[y][x].ship = ship
+
+            change < 0 ? i++ : i--;
+        }
+        console.log(this.grid);
+        
+        return gb.grid
+    }
+
+    return gb;
+}
+
+
+export { Ship, Gameboard }
