@@ -37,30 +37,30 @@ function Gameboard() {
 
         if (verticalChange && horizontalChange) return false
         const change = horizontalChange ? horizontalChange : verticalChange
+        
         let valid = true;
-
-        for (let i = 0; i <= Math.abs(change); i) {
-
+        const positiveChange = change > 0
+        
+        for (let i = 0; positiveChange ? i <= change : i >= change; positiveChange ? i++ : i--) {
+            
             const y = horizontalChange ?
                 startCoords[1] :
-                startCoords[1] - i;
+                startCoords[1] + i;
 
             const x = horizontalChange ?
-                startCoords[0] - i :
+                startCoords[0] + i :
                 startCoords[0];
 
             if (gb.grid[y][x].ship) {
                 valid = false;
             }
-
-            change < 0 ? i++ : i--;
         }
 
         return valid
 
     }
 
-    gb.placeShip = function (startCoords, endCoords) { // [ x, y ]
+    gb.placeShip = function (startCoords, endCoords) {
         const horizontalChange = endCoords[0] - startCoords[0];
         const verticalChange = endCoords[1] - startCoords[1];
 
@@ -70,20 +70,19 @@ function Gameboard() {
         const change = horizontalChange ? horizontalChange : verticalChange
 
         const ship = Ship(Math.abs(change) + 1)
+        const positiveChange = change > 0
 
-        for (let i = 0; i <= Math.abs(change); i) {
+        for (let i = 0; positiveChange ? i <= change : i >= change; positiveChange ? i++ : i--) {
 
             const y = horizontalChange ?
                 startCoords[1] :
-                startCoords[1] - i;
+                startCoords[1] + i;
 
             const x = horizontalChange ?
-                startCoords[0] - i :
+                startCoords[0] + i :
                 startCoords[0]
 
             gb.grid[y][x].ship = ship
-
-            change < 0 ? i++ : i--;
         }
 
         return gb.grid
