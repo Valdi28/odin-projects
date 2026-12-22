@@ -55,4 +55,32 @@ describe('Gameboard factory', () => {
         expect(gb.isValidShipPlacement([2, 3], [2, 0])).toBe(false)
 
     })
+    test('receiveAttack()', () => {
+        const gb = Gameboard();
+        gb.placeShip([2, 0], [0, 0])
+
+        expect(gb.grid[0][2].attacked).toBe(false)
+        gb.receiveAttack([2, 0])
+
+        expect(gb.grid[0][2].attacked).toBe(true)
+        expect(gb.grid[0][2].ship.hits).toBe(1)
+    })
+    test('allShipsSunk()', () => {
+        const gb = Gameboard();
+
+        expect(gb.allShipsSunk()).toBe(true)
+        gb.placeShip([2, 0], [0, 0])
+        gb.placeShip([2, 1], [0, 1])
+
+        gb.receiveAttack([0, 0])
+        expect(gb.allShipsSunk()).toBe(false)
+        gb.receiveAttack([1, 0])
+        gb.receiveAttack([2, 0])
+        gb.receiveAttack([0, 1])
+        gb.receiveAttack([1, 1])
+        gb.receiveAttack([2, 1])
+
+        expect(gb.allShipsSunk()).toBe(true)
+
+    })
 })

@@ -49,8 +49,6 @@ function Gameboard() {
                 startCoords[0] - i :
                 startCoords[0];
 
-            console.log(gb.grid[x][y], x, y);
-
             if (gb.grid[y][x].ship) {
                 valid = false;
             }
@@ -87,13 +85,34 @@ function Gameboard() {
 
             change < 0 ? i++ : i--;
         }
-        console.log(this.grid);
-        
+
         return gb.grid
+    }
+    gb.receiveAttack = function (coordinates) {
+        const cell = gb.grid[coordinates[1]][coordinates[0]]
+
+        cell.attacked = true;
+        if (cell.ship) cell.ship.hit();
+    }
+
+    gb.allShipsSunk = function () {
+        return this.grid.every(row => row.every(cell => {
+            return cell.ship ? cell.ship.isSunk() : true
+        }))
     }
 
     return gb;
 }
 
+function Player(name, type, gameboard) {
+    const player = {};
 
-export { Ship, Gameboard }
+    player.name = name;
+    player.type = type;
+    player.gameboard = gameboard;
+
+    return player;
+}
+
+
+export { Ship, Gameboard, Player}
