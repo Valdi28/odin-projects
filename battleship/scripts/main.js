@@ -1,7 +1,8 @@
-function Ship(length) {
+function Ship(length, name) {
     const ship = {};
 
     ship.length = length;
+    ship.name = name;
     ship.hits = 0;
 
     ship.hit = function () {
@@ -13,23 +14,39 @@ function Ship(length) {
         return (this.length - this.hits) <= 0
     }
 
+    ship.isPlaced = false;
+
     return ship;
 }
 
 function Gameboard() {
     const gb = {};
+    gb.ships = [
+        Ship(5, "Carrier"),
+        Ship(4, "Battleship"),
+        Ship(3, "Destroyer"),
+        Ship(3, "Submarine"),
+        Ship(2, "Patrol Boat")
+    ]
 
-    gb.grid = [];
-    for (let i = 0; i < 10; i++) {
-        const row = [];
-        for (let j = 0; j < 10; j++) {
-            row.push({
-                ship: null,
-                attacked: false
-            })
+    
+    function generateGrid() {
+        const grid = [];
+        for (let i = 0; i < 10; i++) {
+            const row = [];
+            for (let j = 0; j < 10; j++) {
+                row.push({
+                    ship: null,
+                    attacked: false,
+                    coords: [j, i]
+                })
+            }
+            grid.push(row)
         }
-        gb.grid.push(row)
+        return grid;
     }
+    
+    gb.grid = generateGrid();
 
     gb.isValidShipPlacement = function (startCoords, endCoords) {
         const horizontalChange = endCoords[0] - startCoords[0];
@@ -37,12 +54,12 @@ function Gameboard() {
 
         if (verticalChange && horizontalChange) return false
         const change = horizontalChange ? horizontalChange : verticalChange
-        
+
         let valid = true;
         const positiveChange = change > 0
-        
+
         for (let i = 0; positiveChange ? i <= change : i >= change; positiveChange ? i++ : i--) {
-            
+
             const y = horizontalChange ?
                 startCoords[1] :
                 startCoords[1] + i;
@@ -60,16 +77,24 @@ function Gameboard() {
 
     }
 
-    gb.placeShip = function (startCoords, endCoords) {
+    gb.getShip = function (name) {
+        const filteredShips = gb.ships.filter(ship => ship.name === name)
+        return filteredShips.length > 0 ? filteredShips[0] : -1;
+    }
+
+    gb.placeShip = function (ship, startCoords, endCoords) {
         const horizontalChange = endCoords[0] - startCoords[0];
         const verticalChange = endCoords[1] - startCoords[1];
 
         if (!this.isValidShipPlacement(startCoords, endCoords)) return -1
+        if(this.getShipCoords(ship).length > 0) this.deleteShipFromGrid(ship)
+
 
         if (verticalChange && horizontalChange) return -1
         const change = horizontalChange ? horizontalChange : verticalChange
 
-        const ship = Ship(Math.abs(change) + 1)
+        if (ship.length !== Math.abs(change) + 1) return -1
+
         const positiveChange = change > 0
 
         for (let i = 0; positiveChange ? i <= change : i >= change; positiveChange ? i++ : i--) {
@@ -84,6 +109,8 @@ function Gameboard() {
 
             gb.grid[y][x].ship = ship
         }
+
+        ship.isPlaced = true;
 
         return gb.grid
     }
@@ -100,18 +127,48 @@ function Gameboard() {
         }))
     }
 
+    gb.getShipCoords = function (ship) {
+        const shipCoords = [];
+        this.grid.forEach(row => row.forEach(cell => {
+            if (cell.ship === ship) {
+                shipCoords.push(cell.coords)
+            }
+        }))
+
+
+        return shipCoords.length > 0 ? shipCoords : -1;
+    }
+
+    gb.deleteShipFromGrid = function (ship) {
+        const shipCoords = this.getShipCoords(ship);
+        if (shipCoords === -1) return -1
+
+        shipCoords.forEach(coord => {
+            const x = coord[0];
+            const y = coord[1];
+            this.grid[y][x].ship = null;
+        })
+        ship.isPlaced = false;
+    }
+
+
     return gb;
 }
 
-function Player(name, type, gameboard) {
+function Player(name, type) {
     const player = {};
+
+    const gb = Gameboard();
 
     player.name = name;
     player.type = type;
-    player.gameboard = gameboard;
+    player.gameboard = gb;
 
     return player;
 }
 
+const gameboard = Gameboard()
+const ship = gameboard.getShip('Destroyer');
+gameboard.placeShip(ship, [0, 0], [2, 0])
 
-export { Ship, Gameboard, Player}
+export { Ship, Gameboard, Player }

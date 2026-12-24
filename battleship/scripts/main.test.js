@@ -21,37 +21,32 @@ describe('Ship factory', () => {
 describe('Gameboard factory', () => {
     test('placeShip() method vertically', () => {
         const gb = Gameboard();
-        gb.placeShip([0, 2], [0, 0])
+        const ship = gb.getShip('Submarine');
+        gb.placeShip(ship, [0, 2], [0, 0])
 
-        const expected = {
-            ship: {
-                length: 3,
-            }
-        }
+        expect(gb.getShipCoords(ship)).toEqual([[0, 0], [0, 1], [0, 2]])
+        expect(ship.isPlaced).toBe(true);
 
-        expect(gb.grid[0][0]).toMatchObject(expected);
-        expect(gb.grid[1][0]).toMatchObject(expected);
-        expect(gb.grid[2][0]).toMatchObject(expected);
+        const ship2 = gb.getShip('Submarine');
+        expect(gb.placeShip(ship2, [0, 1], [0, 5])).toBe(-1)
     })
     test('placeShip() method horizontally', () => {
         const gb = Gameboard();
-        gb.placeShip([0, 0], [2, 0])
+        const ship = gb.getShip('Carrier');
+        gb.placeShip(ship, [0, 0], [4, 0])
 
-        const expected = {
-            ship: {
-                length: 3,
-            }
-        }
+        expect(gb.getShipCoords(ship)).toEqual([[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]])
+        expect(ship.isPlaced).toBe(true);
 
-        expect(gb.grid[0][0]).toMatchObject(expected);
-        expect(gb.grid[0][1]).toMatchObject(expected);
-        expect(gb.grid[0][2]).toMatchObject(expected);
+        const ship2 = gb.getShip('Submarine');
+        expect(gb.placeShip(ship2, [1, 0], [5, 0])).toBe(-1)
     })
     test('isValidShipPlacement()', () => {
         const gb = Gameboard();
+        const ship = gb.getShip('Submarine')
 
         expect(gb.isValidShipPlacement([2, 3], [2, 0])).toBe(true)
-        gb.placeShip([2, 0], [0, 0])
+        gb.placeShip(ship, [2, 0], [0, 0])
         expect(gb.isValidShipPlacement([2, 3], [2, 0])).toBe(false)
 
         const gb2 = Gameboard();
@@ -61,7 +56,8 @@ describe('Gameboard factory', () => {
     })
     test('receiveAttack()', () => {
         const gb = Gameboard();
-        gb.placeShip([2, 0], [0, 0])
+        const ship = gb.getShip('Submarine')
+        gb.placeShip(ship, [2, 0], [0, 0])
 
         expect(gb.grid[0][2].attacked).toBe(false)
         gb.receiveAttack([2, 0])
@@ -71,10 +67,12 @@ describe('Gameboard factory', () => {
     })
     test('allShipsSunk()', () => {
         const gb = Gameboard();
+        const ship1 = gb.getShip('Submarine')
+        const ship2 = gb.getShip('Destroyer')
 
         expect(gb.allShipsSunk()).toBe(true)
-        gb.placeShip([2, 0], [0, 0])
-        gb.placeShip([2, 1], [0, 1])
+        gb.placeShip(ship1, [2, 0], [0, 0])
+        gb.placeShip(ship2, [2, 1], [0, 1])
 
         gb.receiveAttack([0, 0])
         expect(gb.allShipsSunk()).toBe(false)
@@ -86,5 +84,37 @@ describe('Gameboard factory', () => {
 
         expect(gb.allShipsSunk()).toBe(true)
 
+    })
+    test('getShip(name)', () => {
+        const gb = Gameboard();
+        expect(gb.getShip('Carrier')).toEqual(expect.objectContaining({
+            name: "Carrier"
+        }));
+        expect(gb.getShip('Patrol Boat')).toEqual(expect.objectContaining({
+            name: "Patrol Boat"
+        }));
+        expect(gb.getShip('Non existent ship')).toBe(-1);
+    })
+    test('getShipCoords(ship)', () => {
+        const gb = Gameboard();
+        const ship1 = gb.getShip('Destroyer')
+        expect(gb.getShipCoords(ship1)).toBe(-1);
+        gb.placeShip(ship1, [0, 0], [2, 0]);
+        expect(gb.getShipCoords(ship1)).toEqual([[0, 0], [1, 0], [2, 0]]);
+
+        const ship2 = gb.getShip('Carrier');
+        expect(gb.getShipCoords(ship2)).toBe(-1);
+        gb.placeShip(ship2, [0, 1], [0, 5]);
+        expect(gb.getShipCoords(ship2)).toEqual([[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]]);
+    })
+    test('deleteShipFromGrid(ship)', () => {
+        const gb = Gameboard();
+        const ship = gb.getShip('Carrier');
+        gb.placeShip(ship, [0, 0], [4, 0])
+        gb.deleteShipFromGrid(ship)
+
+        expect(ship.isPlaced).toBe(false);
+        expect(gb.getShipCoords(ship)).toEqual(-1);
+        
     })
 })
