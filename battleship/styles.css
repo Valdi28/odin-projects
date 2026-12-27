@@ -12,7 +12,6 @@ body {
     position: absolute;
     background-color: #ff0000;
     width: 90vw;
-    height: 85vh;
     padding: 20px;
     left: 50%;
     top: 50%;
@@ -32,25 +31,18 @@ body {
     text-align: center;
 }
 
-.gameboard {
-}
-
-.rows {
-    display: flex;
-}
-
 .row {
     display: flex;
 }
 
 .cell {
     border: 1px solid #000;
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     background-color: #fff;
 }
 
-.ship {
+.shipCell {
     background-color: greenyellow;
 }
 
@@ -65,4 +57,30 @@ body {
 .enemy-sunk {
     background-color: #ffff00;
     border: 8px solid black;
+}
+
+.active {
+    font-weight: 1000;
+    text-decoration:underline;
+}
+
+.shipsPicker {
+    display: flex;
+    margin: 10px;
+    padding: 10px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.ship {
+    display: flex;
+}
+
+.vertical {
+    flex-direction: column;
+}
+
+.placed {
+    position: absolute;
+    z-index: 2;
 }

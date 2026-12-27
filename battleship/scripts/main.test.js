@@ -115,6 +115,36 @@ describe('Gameboard factory', () => {
 
         expect(ship.isPlaced).toBe(false);
         expect(gb.getShipCoords(ship)).toEqual(-1);
-        
+    })
+    test('rotateShip(ship): happy path 1', () => {
+        const gb = Gameboard();
+        const ship = gb.getShip('Battleship');
+
+        gb.placeShip(ship, [5, 5], [5, 8]);
+
+        gb.rotateShip([5, 6])
+        expect(gb.getShipCoords(ship)).toEqual([[4, 6], [5, 6], [6, 6], [7, 6]])
+        gb.rotateShip([5, 6])
+        expect(gb.getShipCoords(ship)).toEqual([[5, 5], [5, 6], [5, 7], [5, 8]])
+    })
+    test('rotateShip(ship): handle overflowing', () => {
+        const gb = Gameboard();
+        const ship = gb.getShip('Battleship');
+
+        gb.placeShip(ship, [0, 0], [0, 3]);
+
+        gb.rotateShip([0, 2])
+        expect(gb.getShipCoords(ship)).toEqual([[0, 2], [1, 2], [2, 2], [3, 2]])
+    })
+    test('rotateShip(ship): handle overflowing 2', () => {
+        const gb = Gameboard();
+        const ship = gb.getShip('Carrier');
+        const ship2 = gb.getShip('Destroyer');
+
+        gb.placeShip(ship, [0, 9], [4, 9]);
+        gb.placeShip(ship2, [3, 2], [3, 4]);
+
+        gb.rotateShip([3, 9])
+        expect(gb.getShipCoords(ship)).toEqual([[3, 5], [3, 6], [3, 7], [3, 8], [3, 9]])
     })
 })
